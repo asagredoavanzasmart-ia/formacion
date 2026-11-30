@@ -1,0 +1,655 @@
+<!doctype html><html lang="es"><head><script>try{var t=localStorage.getItem('deckTheme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estructura de la formación</title>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151517);--ink:light-dark(#3d3d3d,#ececec);--muted:light-dark(#6b6b6b,#a8a8a8);--line:light-dark(#ececec,#2c2c30);--soft:light-dark(#fff4ec,#2a1f1a);--a1:#ff8a1f;--a2:#f2385a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arimo,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+.back{display:inline-block;margin-bottom:20px;color:var(--a2);font-weight:700;text-decoration:none;font-size:14px}
+h1,h2,h3,h4{font-family:Ubuntu,Arial,sans-serif;line-height:1.2;color:var(--ink)}
+h1{font-size:clamp(28px,4vw,40px);margin:.2em 0 .6em}
+h2{font-size:24px;margin-top:2em;padding-top:.6em;border-top:3px solid var(--a1)}
+h3{font-size:19px;margin-top:1.6em}
+p{margin:.5em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:1em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+pre,code{font-family:Consolas,monospace;font-size:13px}
+pre{background:var(--soft);padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+strong{color:var(--ink)}
+blockquote{margin:1em 0;padding:10px 14px;border-left:4px solid var(--a2);background:var(--soft);border-radius:0 10px 10px 0}
+.back{position:sticky;top:0;z-index:5;display:block;margin:0 calc(-1*max(5vw,16px)) 20px;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.back span{display:inline-block;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:13px}
+.g-kicker{margin:8px 0 0;color:var(--a1);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lead{font-size:17px}
+.howto{margin:18px 0;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px}
+.sl{margin:26px 0;padding-top:4px}
+.sl h3{margin:0 0 8px;font-size:20px}.sl h3 span{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:12px;vertical-align:middle}
+.onscreen{font-size:14px;color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.cue{margin:12px 0;padding:12px 14px;border-radius:0 10px 10px 0;border-left:4px solid var(--a2);background:var(--soft)}
+.cue b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--a2);margin-bottom:4px}
+code{background:var(--soft);padding:1px 5px;border-radius:5px}
+.hl{background:color-mix(in srgb,var(--a1) 22%,transparent);padding:0 3px;border-radius:4px}
+</style></head>
+<body><div class="wrap"><a class="back" href="../index.html"><span>← Volver al índice</span></a><p><strong>AVANZASMART · FORMACIÓN</strong></p>
+<h1 id="formación-cold-email-b2b">Formación Cold Email B2B</h1>
+<p>Estructura completa del programa: objetivos, público, metodología, módulos, clases, anexos de automatización con Claude y criterios de evaluación.</p>
+<h2 id="propósito-del-programa">1. Propósito del programa</h2>
+<p>Formar a dueños de empresas B2B y a sus equipos comerciales para que construyan y operen un sistema propio de prospección por correo en frío: con infraestructura técnica que llega a la bandeja de entrada, bases de datos precisas y verificadas, mensajes que obtienen respuestas, una operación medible y un proceso que respeta la normativa de protección de datos personales (el Módulo 9 la aterriza con la Ley 21.719 de Chile).</p>
+<p>El programa es nuevo y fue diseñado a partir de los hallazgos de tres estudios recientes sobre más de 125 millones de correos en frío. No reutiliza ejemplos ni textos de clases anteriores: todos los casos (Vértice Energía, Pauta) son ficticios y fueron creados para este curso.</p>
+<h2 id="público-y-formato">2. Público y formato</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Público</th>
+<th>Dueños y gerentes de empresas B2B; gerentes comerciales, equipos de venta, SDR y marketing.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Formato</td>
+<td>Nueve módulos en vivo (presencial u online), con ejercicios sobre la empresa real de cada participante.</td>
+</tr>
+<tr class="even">
+<td>Organización</td>
+<td>Nueve módulos secuenciales, cada uno con clases y un anexo práctico. El ritmo lo define quien dicta el curso según el grupo.</td>
+</tr>
+<tr class="odd">
+<td>Stack de plataformas</td>
+<td>Prospeo (datos B2B), Apify (fuentes públicas), MillionVerifier (verificación), Zapmail (dominios y casillas), Smartlead (envío y operación), con Claude conectado por MCP o API.</td>
+</tr>
+<tr class="even">
+<td>Materiales por módulo</td>
+<td>Diapositivas HTML en estilo AvanzaSmart con el guion del profesor integrado (en pantalla o en una ventana aparte sincronizada), versión PDF de las diapositivas y guion completo en página web.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="resultados-de-aprendizaje">3. Resultados de aprendizaje</h2>
+<ul>
+<li><p>Calcular hacia atrás contactos, casillas y semanas necesarias para una meta comercial y medir el sistema con respuesta, respuesta positiva, reunión y oportunidad.</p></li>
+<li><p>Definir ICP, comité de compra, señales de compra y una oferta de entrada concreta y de bajo riesgo.</p></li>
+<li><p>Montar dominios y casillas de prospección con SPF, DKIM y DMARC correctos, explicar cómo funcionan y diagnosticar fallas.</p></li>
+<li><p>Construir, verificar y mantener bases de datos B2B con Prospeo, Apify y MillionVerifier.</p></li>
+<li><p>Escribir secuencias breves y relevantes, con seguimientos y pruebas A/B bien diseñadas.</p></li>
+<li><p>Lanzar y operar campañas en Smartlead con límites seguros, gestión de respuestas, tablero semanal y escalamiento horizontal.</p></li>
+<li><p>Operar cada etapa con Claude conectado a las cinco plataformas, con controles de gasto y confirmación.</p></li>
+<li><p>Aplicar un protocolo de cumplimiento de la Ley 21.719 en la extracción, verificación, envío, respuestas y conservación de datos.</p></li>
+</ul>
+<h2 id="mapa-de-módulos-y-clases">4. Mapa de módulos y clases</h2>
+<h3 id="módulo-1-el-sistema-outbound-b2b-en-2026-estrategia-números-y-modelo-operativo">Módulo 1 · El sistema outbound B2B en 2026: estrategia, números y modelo operativo</h3>
+<p>Módulo de apertura. Instala la mirada de "sistema" (no de campaña suelta), entrega los benchmarks actuales con los que se va a medir todo el curso, compara los modelos operativos posibles y deja a cada empresa con su hoja de ruta de 30 días y su stack conectado a Claude.</p>
+<p><em>27 diapositivas · guion de 5.296 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.1</td>
+<td>El email en frío B2B en 2026: alcances y límites</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>El embudo honesto: métricas que sí predicen ventas</td>
+</tr>
+<tr class="odd">
+<td>1.3</td>
+<td>Elegir el modelo operativo y trazar la hoja de ruta</td>
+</tr>
+<tr class="even">
+<td>A1</td>
+<td>Conectar Claude a las cinco plataformas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Explicar qué es el email en frío B2B moderno y en qué se diferencia del email marketing y del spam.</p></li>
+<li><p>Usar los benchmarks 2025-2026 (respuesta, respuesta positiva, reunión, oportunidad) para fijar metas realistas.</p></li>
+<li><p>Calcular hacia atrás cuántos contactos, casillas y semanas necesita la empresa para su meta de reuniones.</p></li>
+<li><p>Elegir entre equipo interno, agencia o sistema propio apoyado en tecnología, con sus costos y riesgos.</p></li>
+<li><p>Dejar configurado Claude con las cinco plataformas del curso vía MCP o API.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M01_Sistema_outbound_B2B.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M01_Sistema_outbound_B2B_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-2-cliente-ideal-señales-de-compra-y-una-oferta-difícil-de-rechazar">Módulo 2 · Cliente ideal, señales de compra y una oferta difícil de rechazar</h3>
+<p>El módulo que más mueve la tasa de respuesta. Define a quién escribir (ICP y comité de compra), cuándo escribir (señales de compra verificables) y qué proponer (una oferta concreta, de bajo riesgo y con un solo paso siguiente). Termina con la priorización de segmentos y la validación antes de invertir en volumen.</p>
+<p><em>24 diapositivas · guion de 4.053 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.1</td>
+<td>El cliente ideal y el comité de compra</td>
+</tr>
+<tr class="even">
+<td>2.2</td>
+<td>Señales de compra: escribir en el momento correcto</td>
+</tr>
+<tr class="odd">
+<td>2.3</td>
+<td>Una oferta difícil de rechazar</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>ICP y señales con Claude, Prospeo y Apify</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Construir un ICP firmográfico y un mapa del comité de compra a partir de los mejores clientes reales.</p></li>
+<li><p>Completar la ficha del comprador (problema, meta, proceso de compra y detonante) en el lenguaje del cliente.</p></li>
+<li><p>Identificar señales de compra observables en el mercado y cómo detectarlas.</p></li>
+<li><p>Diseñar una oferta de entrada concreta, de bajo riesgo, con un único llamado a la acción.</p></li>
+<li><p>Priorizar segmentos y validarlos con una lista mínima antes de escalar.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M02_ICP_senales_y_oferta.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M02_ICP_senales_y_oferta_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-3-infraestructura-técnica-dominios-casillas-y-autenticación-spf-dkim-dmarc">Módulo 3 · Infraestructura técnica: dominios, casillas y autenticación (SPF, DKIM, DMARC)</h3>
+<p>El módulo técnico del curso, explicado para que lo entienda un dueño de empresa y lo pueda ejecutar un operador. Cubre la arquitectura de dominios y casillas, el funcionamiento del DNS y de cada registro de autenticación (con DKIM explicado a fondo), las reglas de Google, Yahoo y Microsoft, y el calentamiento y la reputación. El anexo arma la infraestructura completa con Zapmail y Smartlead desde Claude.</p>
+<p><em>33 diapositivas · guion de 4.899 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3.1</td>
+<td>Arquitectura: dominios y casillas de prospección</td>
+</tr>
+<tr class="even">
+<td>3.2</td>
+<td>DNS a fondo: SPF, DKIM y DMARC</td>
+</tr>
+<tr class="odd">
+<td>3.3</td>
+<td>Calentamiento, límites y reputación</td>
+</tr>
+<tr class="even">
+<td>A3</td>
+<td>Montar la infraestructura con Claude, Zapmail y Smartlead</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Diseñar una arquitectura de dominios y casillas que proteja el dominio principal y entregue el volumen calculado.</p></li>
+<li><p>Explicar qué es el DNS y para qué sirve cada registro: MX, SPF, DKIM, DMARC, PTR, CNAME de seguimiento y BIMI.</p></li>
+<li><p>Explicar con precisión cómo funciona DKIM y diagnosticar sus fallas más comunes.</p></li>
+<li><p>Configurar DMARC con una progresión segura de políticas y entender la alineación.</p></li>
+<li><p>Calentar casillas, fijar límites de envío seguros y mantener la reputación en el tiempo.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M03_Infraestructura_tecnica_DNS.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M03_Infraestructura_tecnica_DNS_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-4-construcción-de-bases-de-datos-b2b-con-prospeo-y-apify">Módulo 4 · Construcción de bases de datos B2B con Prospeo y Apify</h3>
+<p>Cómo pasar de una lista de correos a una base de prospectos calificada: estructura de campos, capas de fuentes, búsqueda y enriquecimiento con Prospeo, extracción de fuentes públicas con Apify para señales y personalización, normalización y deduplicación. El anexo arma una base completa desde Claude.</p>
+<p><em>23 diapositivas · guion de 3.348 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4.1</td>
+<td>Anatomía de una base de prospectos calificada</td>
+</tr>
+<tr class="even">
+<td>4.2</td>
+<td>Prospeo a fondo: búsqueda y enriquecimiento</td>
+</tr>
+<tr class="odd">
+<td>4.3</td>
+<td>Apify: señales y personalización desde fuentes públicas</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>Construir la base completa desde Claude</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Diseñar la estructura de una base maestra de prospección con campos obligatorios y de personalización.</p></li>
+<li><p>Distinguir las capas de fuentes de datos y sus niveles de confianza.</p></li>
+<li><p>Construir segmentos en Prospeo con filtros de persona y empresa, controlando el gasto de créditos.</p></li>
+<li><p>Usar actores de Apify para extraer señales y datos de personalización desde fuentes públicas.</p></li>
+<li><p>Normalizar, deduplicar y preparar la base para verificación y carga.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M04_Bases_de_datos_Prospeo_Apify.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M04_Bases_de_datos_Prospeo_Apify_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-5-verificación-e-higiene-de-datos-con-millionverifier">Módulo 5 · Verificación e higiene de datos con MillionVerifier</h3>
+<p>El filtro final antes de enviar. Explica qué es un rebote y por qué destruye la reputación, cómo funciona la verificación de correos, qué significa cada resultado de MillionVerifier, qué política aplicar a cada uno (incluidos los dominios catch-all) y cómo mantener la base sana en el tiempo con listas de supresión y reverificación. El anexo automatiza todo por API desde Claude Code.</p>
+<p><em>16 diapositivas · guion de 3.030 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5.1</td>
+<td>Rebotes, verificación y resultados</td>
+</tr>
+<tr class="even">
+<td>5.2</td>
+<td>Políticas de envío e higiene continua</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td>Verificar con Claude y la API de MillionVerifier</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Explicar qué es un rebote duro y uno blando y su efecto en la reputación del dominio.</p></li>
+<li><p>Entender cómo verifica una herramienta un correo sin enviarlo.</p></li>
+<li><p>Interpretar cada resultado de MillionVerifier y aplicar una política de envío por resultado.</p></li>
+<li><p>Manejar los dominios catch-all sin arriesgar la infraestructura.</p></li>
+<li><p>Mantener listas de supresión y un calendario de reverificación.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M05_Verificacion_MillionVerifier.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M05_Verificacion_MillionVerifier_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-6-redacción-que-consigue-respuestas">Módulo 6 · Redacción que consigue respuestas</h3>
+<p>Cómo escribir correos en frío breves, relevantes y fáciles de responder, con base en el análisis de más de 125 millones de correos. Cubre la anatomía del correo de 4 frases, el asunto, la primera línea basada en señales, el cuerpo centrado en el prospecto, la oferta y el llamado a la acción, los seguimientos, los formatos alternativos, el uso de la IA como copiloto y las pruebas A/B. El anexo genera y carga las variantes con Claude y Smartlead.</p>
+<p><em>25 diapositivas · guion de 4.232 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6.1</td>
+<td>Principios y anatomía del correo en frío</td>
+</tr>
+<tr class="even">
+<td>6.2</td>
+<td>Asunto, primera línea, oferta y cierre</td>
+</tr>
+<tr class="odd">
+<td>6.3</td>
+<td>Seguimientos, variantes, IA y pruebas A/B</td>
+</tr>
+<tr class="even">
+<td>A6</td>
+<td>Personalizar y cargar secuencias con Claude y Smartlead</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Escribir un primer correo de menos de 100 palabras con la estructura personalización, problema, solución y llamado a la acción.</p></li>
+<li><p>Redactar asuntos breves, en minúscula y con apariencia de correo interno.</p></li>
+<li><p>Construir primeras líneas a partir de señales verificables, sin cumplidos vacíos.</p></li>
+<li><p>Formular una oferta y un llamado a la acción que se respondan con una palabra.</p></li>
+<li><p>Escribir seguimientos breves y diseñar pruebas A/B que enseñen algo.</p></li>
+<li><p>Usar la IA para investigar y variar sin producir texto genérico.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M06_Redaccion_que_consigue_respuestas.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M06_Redaccion_que_consigue_respuestas_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-7-lanzamiento-cadencia-y-operación-en-smartlead">Módulo 7 · Lanzamiento, cadencia y operación en Smartlead</h3>
+<p>Cómo pasar de una campaña en borrador a una operación en marcha sin quemar la infraestructura. Cubre la configuración completa de una campaña en Smartlead, la decisión sobre cuántos correos enviar (con los estudios que no coinciden y la recomendación del curso), volúmenes y horarios, el lanzamiento progresivo y la coordinación con LinkedIn y llamadas. El anexo lanza la campaña desde Claude con un protocolo de verificación.</p>
+<p><em>21 diapositivas · guion de 3.163 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7.1</td>
+<td>Configurar una campaña en Smartlead</td>
+</tr>
+<tr class="even">
+<td>7.2</td>
+<td>Cadencia: cuántos correos y cada cuánto</td>
+</tr>
+<tr class="odd">
+<td>7.3</td>
+<td>Multicanal y cuentas con varias personas</td>
+</tr>
+<tr class="even">
+<td>A7</td>
+<td>Lanzar la campaña desde Claude con Smartlead</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Configurar una campaña en Smartlead con casillas, horario, límites y seguimiento correctos.</p></li>
+<li><p>Decidir el número de correos y la cadencia a partir de evidencia contradictoria.</p></li>
+<li><p>Planificar volúmenes diarios y horarios de envío según la zona horaria del prospecto.</p></li>
+<li><p>Lanzar en forma progresiva con reglas automáticas de pausa.</p></li>
+<li><p>Coordinar el correo con LinkedIn y llamadas para multiplicar las reuniones.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M07_Lanzamiento_y_cadencia_Smartlead.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M07_Lanzamiento_y_cadencia_Smartlead_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-8-respuestas-métricas-iteración-y-escalamiento">Módulo 8 · Respuestas, métricas, iteración y escalamiento</h3>
+<p>Donde se gana o se pierde el valor de todo el sistema. Cubre la gestión de respuestas en la bandeja unificada de Smartlead (categorías, tiempos y plantillas de respuesta), el traspaso de oportunidades al equipo comercial, el tablero semanal con las cuatro métricas, el diagnóstico de problemas con un árbol de decisión, el manual de emergencias de entregabilidad y el escalamiento horizontal. El anexo automatiza el informe semanal, la clasificación de respuestas y la ampliación de infraestructura con Claude.</p>
+<p><em>21 diapositivas · guion de 3.125 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8.1</td>
+<td>Gestionar respuestas como un equipo comercial</td>
+</tr>
+<tr class="even">
+<td>8.2</td>
+<td>El tablero semanal y el diagnóstico</td>
+</tr>
+<tr class="odd">
+<td>8.3</td>
+<td>Emergencias y escalamiento</td>
+</tr>
+<tr class="even">
+<td>A8</td>
+<td>Informe semanal, respuestas y escalamiento con Claude</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Clasificar y responder cada tipo de respuesta con tiempos y plantillas definidas.</p></li>
+<li><p>Traspasar oportunidades al proceso comercial sin perder contexto.</p></li>
+<li><p>Leer el tablero semanal y diagnosticar problemas con el árbol de decisión.</p></li>
+<li><p>Actuar ante emergencias de entregabilidad con un protocolo.</p></li>
+<li><p>Escalar el sistema en forma horizontal sin romperlo.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M08_Respuestas_metricas_escalamiento.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M08_Respuestas_metricas_escalamiento_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h3 id="módulo-9-cumplimiento-la-ley-21.719-aplicada-a-la-prospección-b2b-en-chile">Módulo 9 · Cumplimiento: la Ley 21.719 aplicada a la prospección B2B en Chile</h3>
+<p>Módulo de cierre. Explica la nueva ley chilena de protección de datos personales (Ley 21.719, que reforma la Ley 19.628), su estado de vigencia y lo que implica para quienes prospectan: bases de licitud, principios, derechos de los titulares, deber de información, seguridad, transferencias a proveedores extranjeros, sanciones y modelo de prevención. Termina con un protocolo práctico por etapa (extracción con Prospeo y Apify, verificación, envío, respuestas y conservación) y un anexo para operar el cumplimiento con Claude.</p>
+<p><em>29 diapositivas · guion de 4.472 palabras</em></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9.1</td>
+<td>La ley, su vigencia y los conceptos clave</td>
+</tr>
+<tr class="even">
+<td>9.2</td>
+<td>Base de licitud, derechos y deberes</td>
+</tr>
+<tr class="odd">
+<td>9.3</td>
+<td>Protocolo de cumplimiento por etapa</td>
+</tr>
+<tr class="even">
+<td>A9</td>
+<td>Operar el cumplimiento con Claude</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objetivos</strong></p>
+<ul>
+<li><p>Explicar el estado de vigencia de la Ley 21.719 y a quién se aplica.</p></li>
+<li><p>Identificar qué datos de la prospección son datos personales y qué operaciones son tratamiento.</p></li>
+<li><p>Elegir y documentar una base de licitud para la prospección B2B.</p></li>
+<li><p>Cumplir los deberes de información, seguridad y respeto de derechos en cada etapa del proceso.</p></li>
+<li><p>Aplicar un protocolo de cumplimiento para la extracción de datos con Prospeo y Apify y para el envío con Smartlead.</p></li>
+</ul>
+<p><strong>Archivos</strong></p>
+<ul>
+<li><p>Diapositivas: Diapositivas/M09_Cumplimiento_Ley_21719_Chile.html (y PDF en Diapositivas_PDF/)</p></li>
+<li><p>Guion del profesor: Guiones/M09_Cumplimiento_Ley_21719_Chile_Guion.html (también dentro de las diapositivas, botón «Guion»)</p></li>
+</ul>
+<h2 id="anexos-de-automatización-con-claude-mcp-y-api">5. Anexos de automatización con Claude (MCP y API)</h2>
+<p>Cada módulo termina con un anexo que muestra cómo realizar las acciones del módulo conversando con Claude conectado a las plataformas del curso. Solo se usan Prospeo, MillionVerifier, Apify, Zapmail y Smartlead. Datos de conexión verificados en la documentación oficial de cada proveedor en noviembre de 2026 (revisar antes de cada cohorte):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Plataforma</th>
+<th>Conexión</th>
+<th>Autenticación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prospeo</td>
+<td>MCP oficial: https://mcp.prospeo.io o local npx -y @prospeo/prospeo-mcp-server. REST: https://api.prospeo.io</td>
+<td>OAuth o header X-KEY</td>
+</tr>
+<tr class="even">
+<td>Apify</td>
+<td>MCP oficial: https://mcp.apify.com o local npx -y @apify/actors-mcp-server. REST: https://api.apify.com/v2</td>
+<td>OAuth o token Bearer</td>
+</tr>
+<tr class="odd">
+<td>Zapmail</td>
+<td>MCP oficial: https://mcp.zapmail.ai/mcp. REST: https://api.zapmail.ai/api/v3</td>
+<td>OAuth 2.1 (MCP); header x-auth-zapmail (REST)</td>
+</tr>
+<tr class="even">
+<td>Smartlead</td>
+<td>MCP oficial: https://mcp.smartlead.ai/mcp. REST: https://server.smartlead.ai/api/v1</td>
+<td>OAuth o Bearer (MCP); api_key (REST)</td>
+</tr>
+<tr class="odd">
+<td>MillionVerifier</td>
+<td>Sin MCP oficial. REST: api.millionverifier.com (individual) y bulkapi.millionverifier.com (masiva)</td>
+<td>Parámetro api= / key=</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><strong>A1</strong> (Módulo 1): Conectar Claude a las cinco plataformas ·</p></li>
+<li><p><strong>A2</strong> (Módulo 2): ICP y señales con Claude, Prospeo y Apify ·</p></li>
+<li><p><strong>A3</strong> (Módulo 3): Montar la infraestructura con Claude, Zapmail y Smartlead ·</p></li>
+<li><p><strong>A4</strong> (Módulo 4): Construir la base completa desde Claude ·</p></li>
+<li><p><strong>A5</strong> (Módulo 5): Verificar con Claude y la API de MillionVerifier ·</p></li>
+<li><p><strong>A6</strong> (Módulo 6): Personalizar y cargar secuencias con Claude y Smartlead ·</p></li>
+<li><p><strong>A7</strong> (Módulo 7): Lanzar la campaña desde Claude con Smartlead ·</p></li>
+<li><p><strong>A8</strong> (Módulo 8): Informe semanal, respuestas y escalamiento con Claude ·</p></li>
+<li><p><strong>A9</strong> (Módulo 9): Operar el cumplimiento con Claude ·</p></li>
+</ul>
+<h2 id="mejoras-incorporadas-desde-los-estudios">6. Mejoras incorporadas desde los estudios</h2>
+<p>Fuentes: SmartReach.io, "State of Cold Email 2026" (40M+ correos, 5.000+ campañas); Gong + 30 Minutes to President's Club, "The Ultimate Cold Email Data Report" (85M+ correos); Morris Le Plaisir, American Institute, "How to build the perfect cold email strategy and why creating campaigns with a maximum of 2 emails".</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hallazgo</th>
+<th>Fuente</th>
+<th>Cómo se aplica en el curso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>El promedio de respuesta cayó a 3-5 %, pero las operaciones profesionales sostienen ≈10 % y pasar a listas con señales multiplica la respuesta por 3 a 5.</td>
+<td>SmartReach 2026</td>
+<td>M1 fija metas contra operadores, no contra el promedio; M2 construye listas por señal.</td>
+</tr>
+<tr class="even">
+<td>Una oferta única, específica y valiosa eleva la respuesta en torno a 50 % frente a pedir tiempo sin oferta.</td>
+<td>SmartReach 2026 y Gong + 30MPC</td>
+<td>M2 dedica una clase completa a la oferta de entrada; M6 exige un único llamado a la acción.</td>
+</tr>
+<tr class="odd">
+<td>SPF, DKIM y DMARC en cumplimiento: 2,7x más llegada a la bandeja; solo 7,6 % de los dominios aplica DMARC.</td>
+<td>SmartReach 2026</td>
+<td>M3 explica cada registro a fondo (DKIM paso a paso) con progresión segura de DMARC.</td>
+</tr>
+<tr class="even">
+<td>La tasa de apertura está inflada por la privacidad de Apple y los escáneres de seguridad.</td>
+<td>SmartReach 2026</td>
+<td>Todo el curso mide respuesta, positiva, reunión y oportunidad; el seguimiento de aperturas se desactiva.</td>
+</tr>
+<tr class="odd">
+<td>Los datos B2B se degradan ≈2,1 % al mes (22-30 % al año).</td>
+<td>SmartReach 2026</td>
+<td>M4 registra fuente y fecha; M5 reverifica cada 30 días con MillionVerifier.</td>
+</tr>
+<tr class="even">
+<td>Microsoft filtra más estricto: medir Gmail y Outlook por separado.</td>
+<td>SmartReach 2026</td>
+<td>M3 y M8 separan la llegada por proveedor del prospecto (registro MX).</td>
+</tr>
+<tr class="odd">
+<td>Correos bajo 100 palabras y de 3-4 frases obtienen más respuestas.</td>
+<td>Gong + 30MPC</td>
+<td>M6 enseña la anatomía de cuatro frases y una rúbrica de revisión.</td>
+</tr>
+<tr class="even">
+<td>Asuntos de 4 palabras o menos, en minúscula, con apariencia de correo interno; el asunto vacío reduce respuestas 12 %.</td>
+<td>Gong + 30MPC</td>
+<td>M6 incluye taller de asuntos con ejemplos a evitar y a preferir.</td>
+</tr>
+<tr class="odd">
+<td>Lenguaje centrado en el prospecto ("tú") y sin palabras de venta; personalización de negocio por sobre datos personales.</td>
+<td>Gong + 30MPC</td>
+<td>M2 construye la ficha del comprador en lenguaje del cliente; M6 basa la primera línea en señales de negocio.</td>
+</tr>
+<tr class="even">
+<td>Los mejores llamados a la acción ofrecen algo (diagnóstico, informe, prueba) en vez de pedir una reunión.</td>
+<td>Gong + 30MPC</td>
+<td>M2 diseña seis formatos de oferta de entrada; M6 usa preguntas de una palabra.</td>
+</tr>
+<tr class="odd">
+<td>Seguimientos de 1-2 frases y mensajes de cierre casi duplican la respuesta.</td>
+<td>Gong + 30MPC</td>
+<td>M6 incluye plantillas de seguimiento breve y de cierre.</td>
+</tr>
+<tr class="even">
+<td>Estudios contradictorios sobre el número de correos: 2 (Le Plaisir), curva que se dobla tras el 3.º-4.º (SmartReach), ~6 (Gong).</td>
+<td>Los tres estudios</td>
+<td>M7 analiza la evidencia y recomienda 3 correos en 2 semanas, 4.º solo con métricas sanas.</td>
+</tr>
+<tr class="odd">
+<td>El multicanal eleva las reuniones por cada 1.000 prospectos de 8 a 21; las llamadas multiplican 2-3x la respuesta por correo.</td>
+<td>SmartReach 2026; Gong</td>
+<td>M7 diseña una secuencia coordinada de correo, LinkedIn y teléfono.</td>
+</tr>
+<tr class="even">
+<td>Personalizar con logros de la empresa, facilitar la respuesta ("responde sí"), formatos alternativos (permiso, orientación, nuevo ángulo).</td>
+<td>Le Plaisir (American Institute)</td>
+<td>M6 incorpora esos formatos como alternativas de prueba A/B.</td>
+</tr>
+<tr class="odd">
+<td>Las operaciones profesionales miden hasta la reunión y la oportunidad, no solo la respuesta.</td>
+<td>SmartReach 2026</td>
+<td>M1 y M8 construyen el embudo y el tablero semanal de cuatro métricas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="metodología-y-evaluación">7. Metodología y evaluación</h2>
+<ul>
+<li><p>Cada clase abre con una pregunta al grupo y cierra con un chequeo o una tarea aplicada a la empresa del participante.</p></li>
+<li><p>Hilo conductor: el caso ficticio Vértice Energía (eficiencia energética para plantas agroindustriales y frigoríficos de la zona central) y, en ICP y redacción, Pauta (software de control de asistencia frente a la jornada de 42 horas).</p></li>
+<li><p>Entregables acumulativos: cálculo hacia atrás (M1), ICP, señales y oferta (M2), infraestructura verificada (M3), lista mínima viable (M4-M5), secuencia aprobada con la rúbrica (M6), campaña lanzada (M7), primer informe semanal (M8) y documentación mínima de cumplimiento (M9).</p></li>
+<li><p>Proyecto final: cada participante presenta su sistema funcionando con su primer informe semanal, su diagnóstico según el árbol de decisión y su registro de actividades de tratamiento.</p></li>
+<li><p>Criterio de aprobación sugerido: entregables de M1 a M9 completos y campaña lanzada con rebote bajo 2 % (o lista para lanzar si el calentamiento aún no termina).</p></li>
+</ul>
+<h2 id="notas-para-el-equipo-docente">8. Notas para el equipo docente</h2>
+<ul>
+<li><p>Antes de cada cohorte, revisa: el estado de la Ley 21.719 y del proyecto de postergación (Boletín 18.623-07), y las direcciones y nombres de herramientas MCP de cada plataforma.</p></li>
+<li><p>Las acciones con costo o efecto externo (comprar dominios, enriquecer, iniciar campañas, borrar datos) se demuestran siempre con confirmación explícita.</p></li>
+<li><p>Usa llaves de prueba cuando existan (MillionVerifier ofrece API_KEY_FOR_TEST) y cuentas de demostración para no gastar créditos en clase.</p></li>
+<li><p>El módulo 9 es una guía operativa y no reemplaza la asesoría legal de cada empresa.</p></li>
+</ul>
+</div></body></html>
