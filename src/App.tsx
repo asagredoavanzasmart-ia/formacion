@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, HelpCircle, ChevronUp, ChevronDown, Menu, X, ChevronLeft, ChevronRight, Sun, Moon, Maximize, Minimize, Save, LayoutGrid, NotebookPen, Presentation, Smartphone } from 'lucide-react';
+import { User, HelpCircle, ChevronUp, ChevronDown, Menu, X, ChevronLeft, ChevronRight, Sun, Moon, Maximize, Minimize, Save, LayoutGrid, NotebookPen, Presentation, Smartphone, Share2, Check } from 'lucide-react';
 
 import Slide5 from './components/Slide5';
 import Slide6 from './components/Slide6';
@@ -555,15 +555,36 @@ export default function App() {
     setActiveClassId(classId);
   };
 
-  // Enlace directo a una clase (?clase=<id>): sirve para incrustarla en otra página.
+  // Enlace directo a una clase (?clase=<id>, y opcionalmente ?diapo=<id de diapositiva>): sirve para incrustarla o compartirla.
   // Modo fullscreen (?fullscreen=1): oculta el botón de retorno a la portada.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const id = params.get('clase');
     const fullscreen = params.get('fullscreen') === '1';
-    if (id && slidesByClass[id]) openClass(id);
+    if (id && slidesByClass[id]) {
+      openClass(id);
+      const k = slidesByClass[id].findIndex((s) => s.id === params.get('diapo'));
+      if (k >= 0) setCurrentSlideIndex(k);
+    }
     if (fullscreen) setIsFullscreen(true);
   }, []);
+  // Comparte el enlace directo a la diapositiva actual: menú nativo si existe (teléfono), si no copia el enlace.
+  const [diapoCopiada, setDiapoCopiada] = useState(false);
+  const compartirDiapositiva = async () => {
+    const slide = slidesOrder[currentSlideIndex];
+    if (!activeClassId || !slide) return;
+    const url = new URL(window.location.href.split(/[?#]/)[0]);
+    url.searchParams.set('clase', activeClassId);
+    url.searchParams.set('diapo', slide.id);
+    const enlace = url.toString();
+    try {
+      if (navigator.share) { await navigator.share({ title: slide.title, url: enlace }); return; }
+    } catch (e) { if ((e as Error).name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(enlace); } catch { window.prompt('Copia el enlace de la diapositiva:', enlace); return; }
+    setDiapoCopiada(true);
+    window.setTimeout(() => setDiapoCopiada(false), 2000);
+  };
+
   // Abre la ventana de "Modo presentador" en una segunda pantalla.
   const openPresenter = () => {
     const url = new URL(window.location.href);
@@ -1073,7 +1094,7 @@ export default function App() {
           <div className="flex flex-col items-center gap-3 pointer-events-auto">
             <button 
               onClick={toggleFullscreen}
-              className="p-2.5 rounded-full shadow-md bg-white hover:bg-gray-50 border border-gray-100 text-gray-500 hover:text-gray-700 transition-all duration-300 hover:scale-110"
+              className={`p-2.5 rounded-full shadow-md border transition-all duration-300 hover:scale-110 ${isDark ? 'bg-[#111111] hover:bg-[#1c1c1c] border-[#3a3a3a] text-gray-300 hover:text-white' : 'bg-white hover:bg-gray-50 border-gray-100 text-gray-500 hover:text-gray-700'}`}
               title="Pantalla Completa"
             >
               {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
@@ -1091,11 +1112,21 @@ export default function App() {
             {/* Modo reel: contenido en vertical, pantalla completa y deslizar hacia arriba para avanzar */}
             <button
               onClick={toggleReel}
-              className="p-2.5 rounded-full shadow-md bg-white hover:bg-gray-50 border border-gray-100 text-gray-500 hover:text-gray-700 transition-all duration-300 hover:scale-110"
+              className={`p-2.5 rounded-full shadow-md border transition-all duration-300 hover:scale-110 ${isDark ? 'bg-[#111111] hover:bg-[#1c1c1c] border-[#3a3a3a] text-gray-300 hover:text-white' : 'bg-white hover:bg-gray-50 border-gray-100 text-gray-500 hover:text-gray-700'}`}
               title="Modo reel (vertical para móvil)"
               aria-label="Modo reel (vertical para móvil)"
             >
               <Smartphone size={18} />
+            </button>
+            {/* Compartir: enlace directo a esta diapositiva (?clase=…&diapo=…) */}
+            <button
+              onClick={compartirDiapositiva}
+              className={`p-2.5 rounded-full shadow-md border transition-all duration-300 hover:scale-110 ${isDark ? 'bg-[#111111] hover:bg-[#1c1c1c] border-[#3a3a3a] text-gray-300 hover:text-white' : 'bg-white hover:bg-gray-50 border-gray-100 text-gray-500 hover:text-gray-700'}`}
+              title={diapoCopiada ? 'Enlace copiado' : 'Compartir esta diapositiva'}
+              aria-label="Compartir esta diapositiva"
+              id="btn-compartir-diapositiva"
+            >
+              {diapoCopiada ? <Check size={18} className="text-emerald-500" /> : <Share2 size={18} />}
             </button>
           </div>
         </div>
