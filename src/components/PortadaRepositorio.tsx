@@ -28,6 +28,14 @@ export default function PortadaRepositorio({
 }: PortadaRepositorioProps) {
   const hasClasses = catalog.length > 0;
 
+  // Enlace compartido a una formación sin página propia (#tarjeta-formacion-<id>): lleva a su tarjeta.
+  React.useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+    return () => window.clearTimeout(t);
+  }, []);
+
   // Las clases que pertenecen a una formación se reúnen en una sola tarjeta, en el lugar de su primera parte.
   type Item = { tipo: 'clase'; clase: ClaseCatalogo } | { tipo: 'formacion'; formacion: Formacion; partes: ClaseCatalogo[] };
   const tarjetas: Item[] = [];

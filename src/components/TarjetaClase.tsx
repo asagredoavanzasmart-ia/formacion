@@ -1,15 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Layers, TrendingUp, Megaphone, Users, Sparkles } from 'lucide-react';
-import type { ClaseCatalogo, ClaseIconKey } from '../data/catalogoClases';
+import { ArrowRight, Layers } from 'lucide-react';
+import type { ClaseCatalogo } from '../data/catalogoClases';
+import { iconoDe } from './iconosClases';
+import BotonCompartir from './BotonCompartir';
 import './PortadaRepositorio.css';
-
-const ICONOS_POR_CLAVE: Record<ClaseIconKey, React.ComponentType<{ size?: number }>> = {
-  ventas: TrendingUp,
-  marketing: Megaphone,
-  liderazgo: Users,
-  general: Sparkles,
-};
 
 interface TarjetaClaseProps {
   clase: ClaseCatalogo;
@@ -21,13 +16,15 @@ interface TarjetaClaseProps {
 
 /** Tarjeta clickeable que representa una clase dentro del repositorio. */
 export default function TarjetaClase({ clase, slideCount, animationDelay, onOpen }: TarjetaClaseProps) {
-  const Icono = ICONOS_POR_CLAVE[clase.iconKey] ?? ICONOS_POR_CLAVE.general;
+  const Icono = iconoDe(clase.id, clase.iconKey);
 
   return (
-    <motion.button
-      type="button"
+    <motion.div
+      role="button"
+      tabIndex={0}
       id={`btn-abrir-clase-${clase.id}`}
       onClick={() => onOpen(clase.id)}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(clase.id); } }}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: animationDelay, duration: 0.5, ease: 'easeOut' }}
@@ -37,9 +34,12 @@ export default function TarjetaClase({ clase, slideCount, animationDelay, onOpen
         <div className="portada-gradient w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg shrink-0">
           <Icono size={26} />
         </div>
-        <span className="portada-chip text-xs uppercase tracking-widest rounded-full px-3 py-1 truncate">
-          {clase.category}
-        </span>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="portada-chip text-xs uppercase tracking-widest rounded-full px-3 py-1 truncate">
+            {clase.category}
+          </span>
+          <BotonCompartir id={`btn-compartir-clase-${clase.id}`} enlace={`?clase=${clase.id}`} titulo={clase.title} texto={clase.subtitle} />
+        </div>
       </div>
 
       <div className="flex flex-col gap-2 min-w-0">
@@ -66,6 +66,6 @@ export default function TarjetaClase({ clase, slideCount, animationDelay, onOpen
           />
         </span>
       </div>
-    </motion.button>
+    </motion.div>
   );
 }

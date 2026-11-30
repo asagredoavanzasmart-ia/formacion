@@ -1,15 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Layers, Share2, TrendingUp, Megaphone, Users, Sparkles, GraduationCap } from 'lucide-react';
-import type { ClaseCatalogo, ClaseIconKey, Formacion } from '../data/catalogoClases';
+import { ArrowRight, Layers, GraduationCap } from 'lucide-react';
+import type { ClaseCatalogo, Formacion } from '../data/catalogoClases';
+import { iconoDe } from './iconosClases';
+import BotonCompartir from './BotonCompartir';
 import './PortadaRepositorio.css';
-
-const ICONOS_POR_CLAVE: Record<ClaseIconKey, React.ComponentType<{ size?: number }>> = {
-  ventas: TrendingUp,
-  marketing: Megaphone,
-  liderazgo: Users,
-  general: Sparkles,
-};
 
 interface TarjetaFormacionProps {
   formacion: Formacion;
@@ -22,20 +17,7 @@ interface TarjetaFormacionProps {
 
 /** Tarjeta de una formación de varias partes: una sola tarjeta con un acceso por parte. */
 export default function TarjetaFormacion({ formacion, partes, slideCountByClassId, animationDelay, onOpen }: TarjetaFormacionProps) {
-  const Icono = ICONOS_POR_CLAVE[formacion.iconKey] ?? GraduationCap;
-  const [copiado, setCopiado] = React.useState(false);
-
-  // Comparte el enlace de la formación completa: menú nativo si existe (teléfono), si no copia el enlace.
-  const compartir = async () => {
-    if (!formacion.enlace) return;
-    const url = new URL(formacion.enlace, window.location.href.split(/[?#]/)[0]).href;
-    try {
-      if (navigator.share) { await navigator.share({ title: formacion.title, text: formacion.description, url }); return; }
-    } catch (e) { if ((e as Error).name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(url); } catch { window.prompt('Copia el enlace de la formación:', url); return; }
-    setCopiado(true);
-    window.setTimeout(() => setCopiado(false), 2000);
-  };
+  const Icono = iconoDe(formacion.id, formacion.iconKey);
 
   return (
     <motion.div
@@ -49,9 +31,17 @@ export default function TarjetaFormacion({ formacion, partes, slideCountByClassI
         <div className="portada-gradient w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg shrink-0">
           <Icono size={26} />
         </div>
-        <span className="portada-chip text-xs uppercase tracking-widest rounded-full px-3 py-1 truncate flex items-center gap-1.5">
-          <GraduationCap size={14} /> {formacion.category}
-        </span>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="portada-chip text-xs uppercase tracking-widest rounded-full px-3 py-1 truncate flex items-center gap-1.5">
+            <GraduationCap size={14} /> {formacion.category}
+          </span>
+          <BotonCompartir
+            id={`btn-compartir-formacion-${formacion.id}`}
+            enlace={formacion.enlace ?? `#tarjeta-formacion-${formacion.id}`}
+            titulo={formacion.title}
+            texto={formacion.subtitle}
+          />
+        </div>
       </div>
 
       <div className="flex flex-col gap-2 min-w-0">
@@ -74,18 +64,6 @@ export default function TarjetaFormacion({ formacion, partes, slideCountByClassI
             </span>
             <ArrowRight size={16} style={{ color: 'var(--portada-brand-pink)' }} className="shrink-0 transition-transform group-hover:translate-x-1" />
           </a>
-        )}
-        {formacion.enlace && (
-          <button
-            type="button"
-            id={`btn-compartir-formacion-${formacion.id}`}
-            onClick={compartir}
-            className="self-start rounded-full px-4 py-2 flex items-center gap-2 text-sm font-bold cursor-pointer transition-transform hover:-translate-y-0.5"
-            style={{ color: 'var(--portada-brand-pink)' }}
-          >
-            {copiado ? <Check size={16} /> : <Share2 size={16} />}
-            {copiado ? 'Enlace copiado' : 'Compartir formación'}
-          </button>
         )}
         {partes.map((parte, k) => (
           <button
