@@ -31,6 +31,8 @@ export default function PortadaRepositorio({
   // Las clases que pertenecen a una formación se reúnen en una sola tarjeta, en el lugar de su primera parte.
   type Item = { tipo: 'clase'; clase: ClaseCatalogo } | { tipo: 'formacion'; formacion: Formacion; partes: ClaseCatalogo[] };
   const tarjetas: Item[] = [];
+  // Las formaciones autónomas (con enlace) van primero: no tienen clases en el catálogo.
+  for (const f of formaciones) if (f.enlace) tarjetas.push({ tipo: 'formacion', formacion: f, partes: [] });
   for (const clase of catalog) {
     const f = clase.formacion ? formaciones.find((x) => x.id === clase.formacion) : undefined;
     if (!f) { tarjetas.push({ tipo: 'clase', clase }); continue; }

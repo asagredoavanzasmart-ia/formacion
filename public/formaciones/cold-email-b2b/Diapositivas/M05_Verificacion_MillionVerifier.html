@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 5 M5 · Verificación e higiene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Arimo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+--bg:#FFFFFF;--bg-subtle:#F5F5F5;--bg-card:#FFFFFF;--border:rgba(79,79,79,.10);
+--text:#4f4f4f;--text-secondary:#6b6b6b;--text-muted:#999999;
+--gray:#4f4f4f;--red:#f34551;--orange:#ff851d;--pink:#ef375c;
+--gradient-primary:linear-gradient(135deg,#ff851d 0%,#ef375c 100%);
+--gradient-warm:linear-gradient(135deg,#ff851d 0%,#f34551 100%);
+--gradient-hot:linear-gradient(135deg,#f34551 0%,#ef375c 100%);
+--gradient-sunset:linear-gradient(160deg,#ff851d 20%,#f34551 60%,#ef375c 100%);
+--gradient-soft:linear-gradient(135deg,rgba(255,133,29,.08) 0%,rgba(239,55,92,.08) 100%);
+--gradient-card:linear-gradient(180deg,rgba(255,133,29,.04) 0%,rgba(239,55,92,.02) 100%);
+--shadow-sm:0 2px 6px rgba(79,79,79,.08);--shadow-md:0 4px 16px rgba(79,79,79,.12);
+--shadow-lg:0 8px 32px rgba(79,79,79,.14);--shadow-btn:0 4px 14px rgba(239,55,92,.25);
+--shadow-card:0 2px 12px rgba(79,79,79,.08),0 0 0 1px rgba(79,79,79,.04);
+--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-full:9999px;
+--code-bg:#2b2b2b;--code-text:#f3f3f3;--stage:#ececec;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#1a1a1a;--bg-subtle:#242424;--bg-card:#242424;--border:rgba(255,255,255,.08);
+--text:#e8e8e8;--text-secondary:#aaaaaa;--text-muted:#707070;
+--gradient-soft:linear-gradient(135deg,rgba(255,133,29,.10) 0%,rgba(239,55,92,.10) 100%);
+--gradient-card:linear-gradient(180deg,rgba(255,133,29,.06) 0%,rgba(239,55,92,.03) 100%);
+--shadow-sm:0 2px 6px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.4);--shadow-lg:0 8px 32px rgba(0,0,0,.5);
+--shadow-btn:0 4px 14px rgba(239,55,92,.35);--shadow-card:0 2px 12px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.04);
+--code-bg:#111;--stage:#0f0f0f;}}
+:root[data-theme="dark"]{
+--bg:#1a1a1a;--bg-subtle:#242424;--bg-card:#242424;--border:rgba(255,255,255,.08);
+--text:#e8e8e8;--text-secondary:#aaaaaa;--text-muted:#707070;
+--gradient-soft:linear-gradient(135deg,rgba(255,133,29,.10) 0%,rgba(239,55,92,.10) 100%);
+--gradient-card:linear-gradient(180deg,rgba(255,133,29,.06) 0%,rgba(239,55,92,.03) 100%);
+--shadow-sm:0 2px 6px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.4);--shadow-lg:0 8px 32px rgba(0,0,0,.5);
+--shadow-btn:0 4px 14px rgba(239,55,92,.35);--shadow-card:0 2px 12px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.04);
+--code-bg:#111;--stage:#0f0f0f;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Arimo',sans-serif;background:var(--stage);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:'Arimo',sans-serif}
+.topbar{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+.tb-title{font-family:'Ubuntu',sans-serif;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px}
+.tb-actions{display:flex;gap:6px;flex-shrink:0}
+.tb-actions button,.navbar button{background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius-full);padding:6px 12px;color:var(--text-secondary);font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-sm)}
+.tb-actions button.on{background:var(--gradient-primary);color:#fff;border-color:transparent}
+#stage{position:fixed;top:44px;bottom:48px;left:0;right:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden;display:none}
+.slide.active{display:block}
+.slide-inner{position:absolute;inset:0;padding:56px 72px 64px}
+.slide-brand{position:absolute;left:72px;bottom:22px;font-size:11px;color:var(--text-muted);letter-spacing:.04em}
+.slide-brand b{background:var(--gradient-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.notes{display:none}
+.navbar{position:fixed;bottom:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--bg);border-top:1px solid var(--border);z-index:20}
+#counter{font-size:12px;color:var(--text-muted);min-width:70px;text-align:center;font-weight:600}
+#progress{position:fixed;top:44px;left:0;right:0;height:3px;z-index:21}
+#progress div{height:100%;width:0;background:var(--gradient-primary);transition:width .2s}
+#notesPanel{position:fixed;right:0;top:44px;bottom:48px;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:30;display:none;flex-direction:column}
+#notesPanel.open{display:flex}
+.np-head{padding:12px 16px;font-family:'Ubuntu',sans-serif;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.np-head button{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px}
+#notesBody{padding:16px;overflow:auto;font-size:14px;line-height:1.6;color:var(--text-secondary)}
+/* tipografía de diapositiva */
+h1,h2,h3{font-family:'Ubuntu',sans-serif;margin:0}
+.kicker{font-family:'Ubuntu',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--gradient-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:0 0 8px}
+.std h2{font-size:38px;line-height:1.15;color:var(--text);margin-bottom:10px;text-wrap:balance}
+.lead{font-size:19px;line-height:1.5;color:var(--text-secondary);margin:0 0 22px;max-width:1040px}
+.source{position:absolute;right:72px;bottom:20px;font-size:11px;color:var(--text-muted);max-width:640px;text-align:right;margin:0}
+strong{color:var(--text);font-weight:700}
+code{font-family:Consolas,'SFMono-Regular',monospace;font-size:.88em;background:var(--gradient-soft);color:var(--red);padding:1px 6px;border-radius:6px}
+.hl{background:var(--gradient-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+.list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:14px;font-size:21px;line-height:1.45;color:var(--text-secondary)}
+.list li{position:relative;padding-left:30px}
+.list li::before{content:'';position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gradient-primary);box-shadow:var(--shadow-btn)}
+.list.two{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:12px;font-size:18px}
+.list.small{font-size:16.5px;gap:10px}
+.list.check li::before,.list.checkbox li::before{content:'✓';width:20px;height:20px;top:.2em;left:0;border-radius:6px;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.list.checkbox li{padding-left:34px}
+.list.checkbox li::before{content:'';background:transparent;border:2px solid var(--orange);box-shadow:none}
+.callout{margin-top:24px;padding:16px 20px;border-radius:var(--radius-md);background:var(--gradient-soft);border-left:4px solid var(--orange);font-size:17px;color:var(--text);max-width:1040px}
+.grid{display:grid;gap:18px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg-card);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);background-image:var(--gradient-card)}
+.card-bar{height:8px}.g0{background:var(--gradient-primary)}.g1{background:var(--gradient-sunset)}.g2{background:var(--gradient-warm)}.g3{background:var(--gradient-hot)}
+.card-body{padding:18px 20px 20px}
+.card-body h3{font-size:19px;margin-bottom:6px;color:var(--text)}
+.card-body p{font-size:15.5px;line-height:1.5;color:var(--text-secondary);margin:0}
+.stats{margin-top:12px}
+.stat{background:var(--bg-card);border-radius:var(--radius-lg);padding:26px 18px;text-align:center;box-shadow:var(--shadow-card)}
+.stat-value{font-family:'Ubuntu',sans-serif;font-size:52px;font-weight:700;line-height:1.1;background:var(--gradient-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:15px;color:var(--text-secondary);margin-top:8px;line-height:1.4}
+.steps{display:flex;flex-direction:column;gap:14px}
+.steps.two{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--bg-subtle);border-radius:var(--radius-md);padding:14px 18px;box-shadow:var(--shadow-sm)}
+.step-n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--gradient-primary);color:#fff;font-family:'Ubuntu';font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-btn)}
+.step h3{font-size:17px;color:var(--text);margin-bottom:2px}
+.step p{margin:0;font-size:14.5px;color:var(--text-secondary);line-height:1.45}
+.table-wrap{border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-card)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{background:var(--gradient-primary);color:#fff;text-align:left;padding:11px 14px;font-family:'Ubuntu';font-weight:700}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text-secondary);vertical-align:top;line-height:1.4}
+tr:nth-child(even) td{background:var(--bg-subtle)}
+.code-lay{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.code-full{display:block}
+pre{margin:0 0 12px;background:var(--code-bg);color:var(--code-text);border-radius:var(--radius-md);padding:16px 18px;font-size:14px;line-height:1.5;overflow:hidden;white-space:pre-wrap;word-break:break-word;box-shadow:var(--shadow-md);border-top:4px solid var(--orange)}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.mail{background:var(--bg-card);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border)}
+.mail-top{background:var(--bg-subtle);padding:10px 14px;display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--text-muted);opacity:.5}
+.verdict{margin-left:auto;font-size:12px;font-weight:700;padding:4px 12px;border-radius:var(--radius-full)}
+.v-good{background:var(--gradient-primary);color:#fff}
+.v-bad{background:var(--gray);color:#fff}
+.mail-h{padding:8px 18px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text-secondary)}
+.mail-b{padding:16px 18px;font-size:15.5px;line-height:1.55;color:var(--text)}
+.cmp{border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow-card);background:var(--bg-card)}
+.cmp h3{font-size:20px;margin-bottom:12px}
+.cmp-l{border-top:6px solid var(--gray)}
+.cmp-r{border-top:6px solid var(--orange);background-image:var(--gradient-card)}
+.cmp-r h3{background:var(--gradient-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* portada */
+.t-cover .slide-inner{padding:0}
+.t-cover .slide-brand{display:none}
+.cover{position:absolute;inset:0;background:var(--gradient-sunset);color:#fff;padding:90px 90px;display:flex;flex-direction:column;justify-content:center}
+.cover-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 25%,rgba(255,255,255,.22) 0%,transparent 55%),radial-gradient(circle at 90% 90%,rgba(255,255,255,.12) 0%,transparent 40%)}
+.cover *{position:relative}
+.badge-white{align-self:flex-start;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);padding:7px 16px;border-radius:var(--radius-full);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px}
+.cover h1{font-size:64px;line-height:1.05;max-width:1000px;text-shadow:0 2px 10px rgba(0,0,0,.15);text-wrap:balance}
+.cover-sub{font-size:22px;opacity:.94;max-width:860px;margin:22px 0 0;line-height:1.45}
+.cover-foot{position:absolute;left:90px;right:90px;bottom:40px;display:flex;justify-content:space-between;font-size:14px;opacity:.9}
+.cover-foot b{font-weight:700}
+.cover strong{color:#fff}
+/* sección / clase */
+.section-slide{position:absolute;inset:0;display:grid;grid-template-columns:380px 1fr}
+.sec-left{background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;position:relative}
+.sec-left::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.2),transparent 60%)}
+.annex-slide .sec-left{background:linear-gradient(135deg,#4f4f4f 0%,#2e2e2e 100%)}
+.annex-slide .sec-left::before{content:'ANEXO';position:absolute;top:40px;color:rgba(255,255,255,.7);font-weight:700;letter-spacing:.3em;font-size:13px}
+.sec-num{font-family:'Ubuntu';font-weight:700;font-size:110px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.18);position:relative;z-index:1}
+.sec-right{padding:70px 64px;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:46px;line-height:1.1;margin-bottom:14px;color:var(--text);text-wrap:balance}
+.badge-soft{align-self:flex-start;display:inline-block;font-size:14px;font-weight:700;padding:6px 14px;border-radius:var(--radius-full);background:var(--gradient-soft);color:var(--red);box-shadow:var(--shadow-sm);margin-bottom:18px}
+.sec-goals .mini{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:700;margin:6px 0 4px}
+.sec-goals .list{font-size:17px;gap:8px}
+.t-class .slide-inner,.t-section .slide-inner,.t-annex .slide-inner{padding:0}
+.t-class .slide-brand,.t-section .slide-brand,.t-annex .slide-brand{left:410px}
+/* cita */
+.quote-slide{height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1040px}
+blockquote{margin:0;font-family:'Ubuntu';font-weight:700;font-size:46px;line-height:1.2;color:var(--text);border-left:8px solid var(--orange);padding-left:30px;text-wrap:balance}
+.quote-slide .lead{margin-top:24px;padding-left:38px}
+.quiz{font-size:20px;line-height:1.5;color:var(--text-secondary);padding-left:28px;display:flex;flex-direction:column;gap:12px}
+.quiz li::marker{color:var(--orange);font-weight:700}
+/* vista general */
+body.grid-view{overflow:auto}
+body.grid-view #stage{position:static;padding:60px 16px 70px;display:block}
+body.grid-view #deck{transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:16px}
+body.grid-view .slide{display:block;position:relative;width:1280px;height:720px;transform:scale(.2);transform-origin:top left;cursor:pointer}
+body.grid-view .slide-wrap{width:256px;height:144px;position:relative}
+@media (max-width:700px){.tb-title{font-size:12px}.tb-actions button{padding:6px 9px}}
+@media print{
+@page{size:1280px 720px;margin:0}
+body{overflow:visible;background:#fff}
+.topbar,.navbar,#progress,#notesPanel,#notesModal,#toast{display:none!important}
+#stage{position:static;display:block}
+#deck{transform:none!important;width:1280px;height:auto}
+.slide{display:block!important;position:relative;width:1280px;height:720px;border-radius:0;box-shadow:none;page-break-after:always;break-after:page}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.std{height:100%;display:flex;flex-direction:column;justify-content:center}
+.std>.list,.std>.grid,.std>.steps,.std>.table-wrap,.std>.code-lay,.std>.code-full,.std>.quiz{margin-top:14px}
+.tb-back{flex-shrink:0;margin-right:12px;padding:6px 12px;border-radius:var(--radius-full);background:var(--gradient-primary);color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:var(--shadow-sm)}
+.topbar{justify-content:flex-start}.tb-actions{margin-left:auto}.tb-title{min-width:0;flex:1}
+.grid.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+.stat-value{white-space:nowrap;font-size:48px}
+.c5 .stat-value{font-size:42px}.c5 .stat{padding:24px 14px}.c5 .stat-label{font-size:14px}
+#notesPanel{display:none!important}
+.tb-actions button.accent{background:var(--gradient-primary);color:#fff;border-color:transparent}
+#notesModal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:56px 16px 60px;background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+#notesModal.open{display:flex}
+.nm-box{width:min(920px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border)}
+.nm-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg-subtle)}
+.nm-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary,#ff851d)}
+#nmTitle{font-family:'Ubuntu',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-top:2px}
+.nm-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.nm-actions button{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-full);padding:7px 12px;color:var(--text-secondary);font-size:13px;font-weight:600;cursor:pointer}
+#notesBody{padding:20px 26px 28px;overflow:auto;font-size:17px;line-height:1.7;color:var(--text)}
+#notesBody p{margin:0 0 14px}
+.cue{margin:14px 0;padding:12px 16px;border-left:4px solid #ef375c;background:var(--bg-subtle);border-radius:0 10px 10px 0}
+.cue b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ef375c;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:70;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;display:none;max-width:min(560px,90vw);text-align:center}
+#toast.show{display:block}
+body.fs .topbar,body.fs .navbar,body.fs #progress{display:none}
+body.fs #stage{top:0;bottom:0}
+@media (max-width:900px){#bPop{display:none}.tb-actions button.accent{font-size:0;padding:6px 10px}.tb-actions button.accent::before{content:'⛶';font-size:13px}}
+</style></head>
+<body>
+<div class="topbar"><a class="tb-back" href="../index.html" title="Volver al índice del curso">← Índice</a><span class="tb-title">Módulo 5 · Verificación e higiene de datos con MillionVerifier</span>
+<span class="tb-actions"><button id="bNotes" title="Guion del profesor en pantalla (N)">Guion</button><button id="bPop" title="Abrir el guion en otra ventana (V)">Guion en ventana ↗</button><button id="bTheme" title="Tema (T)">◑ Tema</button><button id="bGrid" title="Vista general (G)">▦</button><button id="bFull" class="accent" title="Pantalla completa (F)">⛶ Pantalla completa</button></span></div>
+<div id="stage"><div id="deck"><section class="slide t-cover dark-slide"><div class="slide-inner"><div class="cover">
+<div class="cover-glow"></div>
+<span class="badge-white">Módulo 5 · Formación Cold Email B2B</span>
+<h1>La última barrera antes de enviar</h1>
+<p class="cover-sub">Verificación e higiene de datos con MillionVerifier. Un rebote evitado vale más que diez correos bien escritos.</p>
+<div class="cover-foot"><span>Avanza<b>Smart</b></span><span>Formación Cold Email B2B</span></div>
+</div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Bienvenido al Módulo 5. En el módulo anterior construiste tu base de prospectos con Prospeo y Apify. Ahora viene la última barrera antes de enviar: verificar que cada correo de esa base realmente exista.</p><p>Quiero que te quedes con la frase de la portada: un rebote evitado vale más que diez correos bien escritos. ¿Por qué? Porque un correo mal escrito te cuesta una respuesta. Un rebote te cuesta reputación, y la reputación es lo que decide si tus próximos mil correos llegan a la bandeja de entrada o a spam.</p><div class="cue"><b>Idea clave</b>La verificación no es un trámite opcional. Es el seguro de toda la infraestructura que armaste en el Módulo 3: dominios, casillas y semanas de calentamiento.</div><p>En este módulo vas a usar MillionVerifier, una herramienta que revisa si una dirección existe sin enviarle ningún mensaje. Vamos a ver cómo funciona por dentro, qué significa cada resultado y qué política de envío aplicar a cada uno.</p></aside></section><section class="slide t-class"><div class="slide-inner"><div class="section-slide">
+<div class="sec-left"><div class="sec-num">5.1</div></div>
+<div class="sec-right"><p class="kicker">Clase 1</p><h2 class="big">Rebotes, verificación y resultados</h2>
+<p class="lead">Qué pasa cuando un correo no existe y cómo saberlo antes de enviarlo.</p><div class="sec-goals"><p class="mini">En esta clase vas a:</p><ul class="list check"><li>Distinguir rebote duro, rebote blando y bloqueo</li><li>Entender cómo se verifica un correo sin enviarlo</li><li>Interpretar los resultados de MillionVerifier</li></ul></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Primera clase: rebotes, verificación y resultados.</p><p>Vas a terminar esta clase sabiendo tres cosas. Primero, distinguir un rebote duro de uno blando y de un bloqueo, porque cada uno pide una reacción distinta. Segundo, entender cómo un verificador puede saber si una casilla existe sin enviarle nada. Y tercero, leer los resultados de MillionVerifier sin adivinar.</p><div class="cue"><b>Pregunta al grupo</b>Antes de empezar, pregúntate: ¿sabes cuál fue la tasa de rebote de la última campaña que enviaste tú o tu empresa? Si no lo sabes, ese es justamente el punto de partida de este módulo.</div></aside></section><section class="slide t-cards"><div class="slide-inner"><div class="std"><p class="kicker">Tipos de rebote</p><h2>No todos los rebotes son iguales</h2><div class="grid c3"><div class="card"><div class="card-bar g0"></div><div class="card-body"><h3>Rebote duro</h3><p>La casilla no existe o el dominio no recibe correos. Es permanente. Daña directamente la reputación del remitente.</p></div></div><div class="card"><div class="card-bar g1"></div><div class="card-body"><h3>Rebote blando</h3><p>Problema temporal: casilla llena, servidor caído, mensaje muy grande. Se puede reintentar, pero si se repite, se trata como duro.</p></div></div><div class="card"><div class="card-bar g2"></div><div class="card-body"><h3>Bloqueo</h3><p>El servidor receptor rechaza el correo por reputación o contenido. No es un problema de la lista, es una alarma de entregabilidad.</p></div></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Empecemos por el vocabulario. Cuando un correo no llega, el servidor de destino te devuelve un aviso. Ese aviso es el rebote, y hay tres tipos.</p><p>El rebote duro es permanente. La casilla no existe, o el dominio no recibe correos. Por ejemplo, la persona dejó la empresa y su cuenta fue eliminada, o el dominio caducó. No sirve reintentar. Y es el que más daña tu reputación, porque para Google o Microsoft es una señal de que estás enviando a listas viejas o compradas.</p><p>El rebote blando es temporal. La casilla está llena, el servidor estaba caído en ese momento o el mensaje era demasiado pesado. Se puede reintentar. Pero ojo: si el mismo correo rebota blando una y otra vez, trátalo como duro.</p><p>El bloqueo es otra cosa. Aquí la casilla existe, pero el servidor receptor decide rechazar tu correo por tu reputación o por el contenido. Esto no es un problema de la lista, es una alarma de entregabilidad.</p><div class="cue"><b>Ejemplo</b>Imagina que envías 200 correos a empresas del Biobío y ves 6 rebotes. Si los 6 dicen "user unknown", es tu base: hay que verificar mejor. Si los 6 vienen del mismo proveedor y dicen algo como "message rejected due to policy", no es la base: es tu dominio o tu contenido, y tienes que volver al Módulo 3.</div><div class="cue"><b>Advertencia</b>Nunca mezcles los tres en un solo número sin mirarlos. La reacción correcta depende del tipo.</div></aside></section><section class="slide t-stats"><div class="slide-inner"><div class="std"><p class="kicker">Umbrales</p><h2>Cuánto rebote tolera una casilla</h2><div class="grid c4 stats"><div class="stat"><div class="stat-value">&lt; 1 %</div><div class="stat-label">objetivo con verificación rigurosa</div></div><div class="stat"><div class="stat-value">&lt; 2 %</div><div class="stat-label">rango sano en una campaña</div></div><div class="stat"><div class="stat-value">3 %</div><div class="stat-label">umbral de alarma: pausar y revisar la lista</div></div><div class="stat"><div class="stat-value">≥ 5 %</div><div class="stat-label">daño probable a la reputación del dominio</div></div></div><p class="source">Fuente: Benchmarks de la industria resumidos en SmartReach.io 2026 y práctica operativa del curso</p></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Ahora, ¿cuánto rebote se tolera? Estos son los umbrales que vamos a usar en el curso, basados en los benchmarks que resume SmartReach en su estudio de 2026 y en la práctica operativa.</p><p>Menos de 1 % es el objetivo cuando verificas con rigor. Es perfectamente alcanzable si sigues la política que vamos a ver.</p><p>Menos de 2 % es el rango sano para una campaña. Aquí estás tranquilo.</p><p>3 % es el umbral de alarma. Si una campaña llega ahí, la pausas y revisas la lista antes de seguir.</p><p>5 % o más significa daño probable a la reputación del dominio. A ese nivel ya no estás solo perdiendo correos: estás enseñándole a los filtros que tu dominio no es confiable.</p><div class="cue"><b>Idea clave</b>Piensa en estos números como el tablero de un auto. Bajo 2 % vas bien. En 3 % se prende la luz amarilla y te detienes a revisar. En 5 % el motor ya se está dañando.</div><div class="cue"><b>Pregunta al grupo</b>Si envías 500 correos, ¿cuántos rebotes son el 3 %? Son 15. Fíjate que no es un número grande, y por eso hay que mirar el tablero todos los días durante una campaña.</div></aside></section><section class="slide t-steps"><div class="slide-inner"><div class="std"><p class="kicker">Cómo funciona</p><h2>Qué hace un verificador sin enviar ningún correo</h2><div class="steps two"><div class="step"><div class="step-n">1</div><div><h3>Revisa la sintaxis</h3><p>¿La dirección tiene un formato válido?</p></div></div><div class="step"><div class="step-n">2</div><div><h3>Consulta el dominio</h3><p>¿Existe? ¿Tiene registros MX para recibir correo?</p></div></div><div class="step"><div class="step-n">3</div><div><h3>Detecta tipos especiales</h3><p>¿Es un dominio desechable, un correo genérico (info@, ventas@) o un proveedor gratuito?</p></div></div><div class="step"><div class="step-n">4</div><div><h3>Conversa con el servidor</h3><p>Inicia una conexión SMTP y pregunta si la casilla existe, sin llegar a enviar el mensaje.</p></div></div><div class="step"><div class="step-n">5</div><div><h3>Detecta catch-all</h3><p>Prueba si el servidor acepta cualquier dirección, exista o no.</p></div></div><div class="step"><div class="step-n">6</div><div><h3>Entrega un resultado</h3><p>Válido, catch-all, desconocido, desechable o inválido.</p></div></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>¿Cómo puede un verificador saber si una casilla existe sin enviarle un correo? Es más simple de lo que parece. Vamos paso a paso.</p><p>Primero revisa la sintaxis: que la dirección tenga un formato válido. Algo como "camila.rojas@@empresa" ni siquiera pasa este filtro.</p><p>Segundo, consulta el dominio. ¿Existe? ¿Tiene registros MX? Recuerda del Módulo 3 que el registro MX es el que dice qué servidor recibe el correo de un dominio. Si no hay MX, ese dominio no puede recibir nada.</p><p>Tercero, detecta tipos especiales: dominios desechables, de esos que crean casillas temporales por diez minutos; correos genéricos como info@ o ventas@; y proveedores gratuitos como Gmail u Outlook personal.</p><p>Cuarto, conversa con el servidor. Abre una conexión SMTP, que es el protocolo con que los servidores se pasan correos, y hace las preguntas iniciales: "tengo un mensaje para esta casilla, ¿la aceptas?". Si el servidor responde que la casilla no existe, el verificador corta la conversación ahí, sin enviar nunca el mensaje.</p><p>Quinto, detecta catch-all. Prueba con una dirección inventada, algo como "xyz123abc@empresa.cl". Si el servidor también la acepta, quiere decir que acepta todo, exista o no la casilla. Ya veremos qué hacer con eso.</p><p>Y sexto, entrega un resultado.</p><div class="cue"><b>Ejemplo</b>Es como llamar a la recepción de una empresa y preguntar "¿trabaja ahí Camila Rojas?" y colgar antes de que te la pasen. Si la recepcionista dice "no conozco a nadie con ese nombre", ya sabes. Si dice "sí, le paso con cualquiera que pregunte", es un catch-all: no te confirma nada.</div></aside></section><section class="slide t-table"><div class="slide-inner"><div class="std"><p class="kicker">Resultados de MillionVerifier</p><h2>Qué significa cada resultado</h2><div class="table-wrap"><table><thead><tr><th>Resultado</th><th>Significado</th><th>Riesgo de rebote</th></tr></thead><tbody><tr><td><code>ok</code></td><td>La casilla existe y acepta correo</td><td>Muy bajo</td></tr><tr><td><code>catch_all</code></td><td>El dominio acepta cualquier dirección: no se puede confirmar la casilla</td><td>Medio, variable</td></tr><tr><td><code>unknown</code></td><td>El servidor no respondió con claridad (lento, protegido o caído)</td><td>Desconocido</td></tr><tr><td><code>disposable</code></td><td>Dominio de correos temporales</td><td>Alto, y no es un prospecto B2B real</td></tr><tr><td><code>invalid</code></td><td>La casilla o el dominio no existen</td><td>Rebote seguro</td></tr><tr><td><code>error</code></td><td>Fallo técnico en la verificación</td><td>Repetir la verificación</td></tr></tbody></table></div><p class="source">Fuente: Documentación de la API de MillionVerifier (campos result, quality, role y free)</p></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Estos son los resultados que entrega MillionVerifier, según la documentación de su API. Vale la pena memorizarlos porque los vas a ver en cada archivo.</p><p>ok significa que la casilla existe y acepta correo. Riesgo de rebote muy bajo.</p><p>catch_all significa que el dominio acepta cualquier dirección, así que no se puede confirmar si la casilla específica existe. El riesgo es medio y variable.</p><p>unknown significa que el servidor no respondió con claridad: estaba lento, protegido o caído. No sabemos.</p><p>disposable es un dominio de correos temporales. Riesgo alto, y además no es un prospecto B2B real.</p><p>invalid: la casilla o el dominio no existen. Si envías, rebota seguro.</p><p>error es un fallo técnico de la verificación. Se repite.</p><p>Además del resultado, la API te devuelve otros campos útiles: quality, que es una calificación general; role, que te dice si es un correo genérico tipo contacto@; y free, que te dice si es de un proveedor gratuito. Esos dos últimos los vamos a usar en la política.</p><div class="cue"><b>Actividad</b>Toma diez correos de tu base y verifícalos uno por uno en el panel de MillionVerifier. Anota qué resultado obtuvo cada uno y si te sorprendió alguno.</div></aside></section><section class="slide t-class"><div class="slide-inner"><div class="section-slide">
+<div class="sec-left"><div class="sec-num">5.2</div></div>
+<div class="sec-right"><p class="kicker">Clase 2</p><h2 class="big">Políticas de envío e higiene continua</h2>
+<p class="lead">Qué hacer con cada resultado, cómo tratar los catch-all y cómo mantener la base sana en el tiempo.</p><div class="sec-goals"><p class="mini">En esta clase vas a:</p><ul class="list check"><li>Aplicar una política de envío por resultado</li><li>Manejar catch-all con una estrategia de riesgo controlado</li><li>Mantener supresión, reverificación y seguimiento de rebotes</li></ul></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Segunda clase: políticas de envío e higiene continua.</p><p>En la clase anterior aprendiste a leer los resultados. Ahora vas a decidir qué hacer con cada uno. Vas a aprender a aplicar una política de envío por resultado, a manejar los catch-all con una estrategia de riesgo controlado y a mantener la base sana en el tiempo con supresión, reverificación y seguimiento de rebotes.</p><div class="cue"><b>Idea clave</b>Una política escrita evita que cada persona del equipo decida a su manera. Si mañana entra un nuevo vendedor, debería poder aplicar las mismas reglas sin preguntarte.</div></aside></section><section class="slide t-table"><div class="slide-inner"><div class="std"><p class="kicker">Política del curso</p><h2>Qué hacer con cada resultado</h2><div class="table-wrap"><table><thead><tr><th>Resultado</th><th>Acción</th><th>Dónde va</th></tr></thead><tbody><tr><td><code>ok</code> (corporativo, no genérico)</td><td>Enviar</td><td>Campaña principal</td></tr><tr><td><code>catch_all</code></td><td>Enviar solo en cuentas prioritarias, con volumen limitado</td><td>Campaña catch-all separada</td></tr><tr><td><code>unknown</code></td><td>Reverificar en 48-72 horas</td><td>Cola de reverificación</td></tr><tr><td><code>ok</code> pero genérico (role)</td><td>No enviar en frío</td><td>Excluidos (motivo: genérico)</td></tr><tr><td><code>ok</code> pero proveedor gratuito</td><td>No enviar en frío B2B</td><td>Excluidos (motivo: personal)</td></tr><tr><td><code>disposable</code> / <code>invalid</code></td><td>No enviar nunca</td><td>Supresión permanente</td></tr></tbody></table></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Esta es la política del curso. Léela como una tabla de decisiones.</p><p>Si el resultado es ok, el correo es corporativo y no es genérico, se envía y va a la campaña principal.</p><p>Si es catch_all, solo se envía en cuentas prioritarias y con volumen limitado, en una campaña separada.</p><p>Si es unknown, no se envía todavía: se reverifica en 48 a 72 horas. Muchas veces el servidor solo estaba lento y en la segunda vuelta se aclara.</p><p>Si es ok pero es un correo genérico, como contacto@ o ventas@, no se envía en frío. Va a excluidos con el motivo "genérico". ¿Por qué? Porque esas casillas las leen varias personas, nadie se siente aludido y es donde más se marcan correos como spam.</p><p>Si es ok pero de proveedor gratuito, como un Gmail personal, tampoco se envía en frío B2B. Motivo: personal. En B2B le escribes a la persona en su rol dentro de la empresa, no a su casilla privada. Y como verás en el Módulo 9, esto también tiene que ver con la ley de datos personales.</p><p>Y si es disposable o invalid, no se envía nunca: va a supresión permanente.</p><div class="cue"><b>Ejemplo</b>Pauta, el software de control de asistencia que usamos como caso, tiene una base de 800 contactos de empresas de servicios. Después de verificar quedan 560 ok, 160 catch-all, 40 unknown y 40 entre inválidos, genéricos y personales. Con esta política, Pauta envía a los 560 en la campaña principal, elige 50 catch-all de sus cuentas más valiosas para la campaña separada, reverifica los 40 unknown y deja fuera el resto con su motivo anotado.</div></aside></section><section class="slide t-bullets"><div class="slide-inner"><div class="std"><p class="kicker">Catch-all</p><h2>Cómo tratar los dominios que aceptan todo</h2><ul class="list"><li>Son comunes en <strong>empresas medianas y grandes</strong>: pueden ser 20 a 30 % de una base B2B</li><li>Descartarlos todos es perder buenas cuentas; enviarlos todos es arriesgar la reputación</li><li><strong>Campaña separada</strong>, con 1 o 2 casillas dedicadas y volumen bajo</li><li><strong>Priorizar</strong> los que además fueron verificados por Prospeo o tienen un patrón de correo confirmado en la empresa</li><li><strong>Pausar</strong> si el rebote de esa campaña supera 3 %</li></ul><div class="callout">Regla: los catch-all nunca se mezclan con los ok en la misma campaña.</div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Detengámonos en los catch-all, porque es donde más se equivoca la gente.</p><p>Los catch-all son comunes en empresas medianas y grandes, porque sus departamentos de TI configuran el servidor para no perder ningún correo. En una base B2B pueden ser entre 20 y 30 %.</p><p>Entonces tienes un dilema. Si los descartas todos, pierdes justamente buenas cuentas, empresas grandes que te interesan. Si los envías todos, arriesgas tu reputación porque algunos van a rebotar.</p><p>La solución es un punto medio. Los envías en una campaña separada, con una o dos casillas dedicadas y volumen bajo. Así, si rebotan, el daño queda aislado y no contamina las casillas de la campaña principal.</p><p>Prioriza los catch-all que tienen una segunda confirmación: por ejemplo, que Prospeo también los haya marcado como verificados, o que ya tengas otro correo confirmado de esa empresa con el mismo patrón, como nombre.apellido@.</p><p>Y pausa si el rebote de esa campaña supera 3 %.</p><div class="cue"><b>Advertencia</b>La regla de oro está en la etiqueta de la diapositiva: los catch-all nunca se mezclan con los ok en la misma campaña. Si los mezclas, pierdes la capacidad de saber de dónde vienen los rebotes.</div></aside></section><section class="slide t-steps"><div class="slide-inner"><div class="std"><p class="kicker">Higiene continua</p><h2>Mantener la base sana en el tiempo</h2><div class="steps"><div class="step"><div class="step-n">1</div><div><h3>Supresión permanente</h3><p>Inválidos, rebotes duros, quienes pidieron no ser contactados y quienes ejercieron oposición. Se cruza con cada base nueva.</p></div></div><div class="step"><div class="step-n">2</div><div><h3>Reverificación por antigüedad</h3><p>Toda base con más de 30 días desde su verificación se verifica de nuevo antes de enviar.</p></div></div><div class="step"><div class="step-n">3</div><div><h3>Retroalimentación de rebotes</h3><p>Cada rebote duro de Smartlead pasa a supresión y a la lista de bloqueo.</p></div></div><div class="step"><div class="step-n">4</div><div><h3>Revisión por fuente</h3><p>Si una fuente rebota más que las demás, se revisa o se deja de usar.</p></div></div><div class="step"><div class="step-n">5</div><div><h3>Limpieza de inactivos</h3><p>Contactos de campañas terminadas sin respuesta no se recontactan antes de 90 días.</p></div></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Verificar una vez no basta. Los datos se deterioran: el estudio de SmartReach estima que una base pierde alrededor de 2,1 % de precisión cada mes, porque la gente cambia de trabajo, las empresas cierran o cambian de dominio. Por eso necesitas higiene continua. Son cinco hábitos.</p><p>Supresión permanente. Es una lista donde van los inválidos, los rebotes duros, quienes pidieron no ser contactados y quienes ejercieron su derecho de oposición. Cada vez que llega una base nueva, la cruzas con esta lista antes de hacer cualquier otra cosa.</p><p>Reverificación por antigüedad. Toda base que tenga más de 30 días desde su última verificación se verifica de nuevo antes de enviar.</p><p>Retroalimentación de rebotes. Cada rebote duro que registre Smartlead pasa a la supresión y a la lista de bloqueo, para que no vuelva a entrar por otra puerta.</p><p>Revisión por fuente. Si notas que los contactos que vienen de una fuente rebotan más que los demás, revisas esa fuente o dejas de usarla. Para eso sirve haber guardado la fuente en cada fila, como vimos en el Módulo 4.</p><p>Limpieza de inactivos. A los contactos de campañas terminadas que no respondieron no los vuelves a contactar antes de 90 días.</p><div class="cue"><b>Ejemplo</b>Vértice Energía descubre que los contactos que sacó de un directorio gremial rebotan 4 %, mientras los de Prospeo rebotan 0,8 %. Sin la columna de fuente, solo vería un promedio de 1,5 % y no sabría qué corregir. Con la columna, deja de usar ese directorio o lo verifica dos veces.</div></aside></section><section class="slide t-quiz"><div class="slide-inner"><div class="std"><p class="kicker">Chequeo de comprensión</p><h2>Chequeo del módulo</h2><ol class="quiz"><li>Tu base tiene 25 % de catch-all. ¿Qué haces con ellos?</li><li>Un correo sale <code>ok</code> pero es contacto@empresa.cl. ¿Lo envías en frío?</li><li>Una base se verificó hace 45 días. ¿Puedes cargarla directamente?</li><li>Una campaña pasa de 1 % a 4 % de rebote en una semana. ¿Qué haces primero?</li></ol></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Hagamos un chequeo rápido. Te leo cada pregunta y quiero que la respondas antes de ver la respuesta.</p><p>Primera: tu base tiene 25 % de catch-all. ¿Qué haces con ellos? Respuesta: no los descartas ni los mezclas. Los separas en una campaña propia, priorizas las cuentas valiosas o con patrón confirmado, envías con volumen bajo y pausas si el rebote pasa de 3 %.</p><p>Segunda: un correo sale ok pero es contacto@empresa.cl. ¿Lo envías en frío? No. Es genérico. Va a excluidos con el motivo "genérico". Mejor busca a la persona con nombre y cargo en esa empresa.</p><p>Tercera: una base se verificó hace 45 días. ¿Puedes cargarla directamente? No. Supera los 30 días, así que la reverificas antes de enviar.</p><p>Cuarta: una campaña pasa de 1 % a 4 % de rebote en una semana. ¿Qué haces primero? Pausar. Después miras el tipo de rebote: si son "user unknown", el problema es la lista y revisas de qué fuente vienen; si son bloqueos, el problema es la reputación y vuelves a revisar dominios y contenido.</p><div class="cue"><b>Pregunta al grupo</b>¿Cuál de las cuatro te costó más? Normalmente es la cuarta, porque la tentación es seguir enviando "para ver si mejora". No mejora sola.</div></aside></section><section class="slide t-checklist"><div class="slide-inner"><div class="std"><p class="kicker">Cierre del módulo</p><h2>Antes de pasar al Módulo 6</h2><ul class="list checkbox"><li>Base de la lista mínima viable verificada con MillionVerifier</li><li>Política de verificación escrita y acordada en el equipo</li><li>Lista de supresión permanente creada con su motivo por fila</li><li>Archivos separados: envío principal, catch-all, reverificación y excluidos</li><li>Fecha de verificación registrada en cada fila</li></ul></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Cerramos el módulo con el checklist. Antes de pasar al Módulo 6 deberías tener esto listo.</p><p>Tu base de la lista mínima viable, la que armaste en el Módulo 4, verificada con MillionVerifier.</p><p>Tu política de verificación escrita y acordada en el equipo. Puede ser la tabla que vimos, adaptada a tu caso.</p><p>Tu lista de supresión permanente creada, con el motivo en cada fila.</p><p>Los archivos separados: envío principal, catch-all, reverificación y excluidos.</p><p>Y la fecha de verificación registrada en cada fila, para saber cuándo toca reverificar.</p><div class="cue"><b>Actividad</b>Revisa el checklist punto por punto. Si te falta alguno, no avances: en el Módulo 6 vamos a escribir los correos y en el 7 a cargarlos en Smartlead, y todo eso descansa sobre una base limpia.</div></aside></section><section class="slide t-annex annex-slide"><div class="slide-inner"><div class="section-slide">
+<div class="sec-left"><div class="sec-num">A5</div></div>
+<div class="sec-right"><p class="kicker">Anexo del Módulo 5</p><h2 class="big">Verificar con Claude y la API de MillionVerifier</h2>
+<p class="lead">MillionVerifier no tiene un MCP oficial: Claude Code usa su API para verificar, clasificar y separar la base automáticamente.</p><div class="sec-goals"><p class="mini">En esta clase vas a:</p><ul class="list check"><li>Consultar créditos y verificar un correo individual</li><li>Verificar una base completa con la API masiva</li><li>Aplicar la política del curso y generar los archivos separados</li><li>Sincronizar la supresión con la lista de bloqueo de Smartlead</li></ul></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Pasamos al anexo del módulo: cómo hacer todo esto con Claude y la API de MillionVerifier.</p><p>Un detalle importante: MillionVerifier no tiene un conector MCP oficial. Eso no es problema. Claude Code puede usar directamente su API: escribe un pequeño programa, lo ejecuta, verifica la base, aplica la política y te entrega los archivos separados.</p><p>En este anexo vas a ver cómo consultar créditos y verificar un correo, cómo verificar una base completa con la API masiva, cómo aplicar la política automáticamente y cómo sincronizar la supresión con la lista de bloqueo de Smartlead.</p><div class="cue"><b>Idea clave</b>Lo que hiciste a mano en las clases anteriores lo vas a poder repetir en minutos con cada base nueva. Pero primero entiendes la lógica; después la automatizas. Nunca al revés.</div></aside></section><section class="slide t-code"><div class="slide-inner"><div class="std"><p class="kicker">API de MillionVerifier</p><h2>Las llamadas que necesitas</h2><div class="code-lay"><div class="code-col"><pre><code># Créditos disponibles
+GET https://api.millionverifier.com/api/v3/credits?api=$KEY
+
+# Verificar un correo (timeout entre 2 y 60 s)
+GET https://api.millionverifier.com/api/v3/?api=$KEY&amp;email=camila@empresa.cl&amp;timeout=20
+→ { &quot;result&quot;: &quot;ok&quot;, &quot;quality&quot;: &quot;good&quot;, &quot;role&quot;: false, &quot;free&quot;: false, ... }
+
+# Verificación masiva
+POST https://bulkapi.millionverifier.com/bulkapi/v2/upload?key=$KEY
+     (archivo en el campo file_contents)
+GET  https://bulkapi.millionverifier.com/bulkapi/v2/fileinfo?key=$KEY&amp;file_id=ID
+GET  https://bulkapi.millionverifier.com/bulkapi/v2/download?key=$KEY&amp;file_id=ID&amp;filter=all</code></pre></div><div><ul class="list small"><li>La API individual usa el parámetro <code>api=</code>; la masiva usa <code>key=</code></li><li>Para pruebas sin gastar créditos existe la llave de demostración <code>API_KEY_FOR_TEST</code></li></ul></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Estas son las llamadas de la API que necesitas. No hace falta que las memorices, pero sí que entiendas qué hace cada una, porque Claude las va a usar por ti.</p><p>La primera consulta tus créditos disponibles. Siempre conviene revisarlo antes de subir una base grande.</p><p>La segunda verifica un correo individual. Le pasas la llave, el correo y un tiempo máximo de espera, que puede ir entre 2 y 60 segundos. Te devuelve el resultado, la calidad y si es genérico o gratuito, los mismos campos que vimos en la diapositiva 6.</p><p>Las tres últimas son la verificación masiva: subes el archivo, consultas su estado hasta que termine y descargas el resultado completo.</p><p>Fíjate en un detalle que confunde a mucha gente: la API individual recibe la llave con el parámetro "api=", y la masiva con "key=". Si te equivocas, te va a devolver un error de autenticación.</p><p>Y para hacer pruebas sin gastar créditos, MillionVerifier ofrece una llave de demostración, API_KEY_FOR_TEST.</p><div class="cue"><b>Advertencia</b>Tu llave real nunca va escrita en el prompt ni en un archivo que compartas. Guárdala en una variable de entorno, como verás en la siguiente diapositiva.</div></aside></section><section class="slide t-code"><div class="slide-inner"><div class="std"><p class="kicker">Prompt para Claude Code</p><h2>Verificar y aplicar la política automáticamente</h2><div class="code-lay"><div class="code-col"><pre><code>&quot;Usa la API de MillionVerifier con la llave en la variable
+MILLIONVERIFIER_API_KEY.
+1) Consulta mis créditos y compáralos con el número de filas
+   de base_maule_v1.csv. Si no alcanzan, detente.
+2) Sube el archivo a la API masiva, consulta fileinfo cada
+   30 segundos hasta que termine y descarga el resultado
+   completo (filter=all).
+3) Aplica esta política y genera 4 archivos:
+   - envio_principal.csv: result=ok, role=false, free=false
+   - envio_catchall.csv: result=catch_all, role=false, free=false
+   - reverificar.csv: result=unknown o error
+   - excluidos.csv: todo lo demás, con columna motivo
+4) Agrega fecha_verificacion=hoy a todas las filas.
+5) Dame un resumen con conteos y porcentaje por resultado.&quot;</code></pre></div><div><ul class="list small"><li>Claude escribe y ejecuta el script; revisa el resumen antes de seguir</li><li>Guarda el script para reutilizarlo en cada base nueva</li></ul></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>Este es el prompt para que Claude Code haga todo el proceso. Vamos a leerlo por partes, porque cada paso tiene una razón.</p><p>Primero, la llave está en una variable de entorno, MILLIONVERIFIER_API_KEY, no escrita en el texto.</p><p>Paso 1: consulta los créditos y compáralos con el número de filas. Si no alcanzan, se detiene. Así evitas que la verificación quede a medias.</p><p>Paso 2: sube el archivo a la API masiva, consulta el estado cada 30 segundos y descarga el resultado completo.</p><p>Paso 3: aplica la política y genera los cuatro archivos. Fíjate que las condiciones son exactamente las de la tabla de la clase 2: ok sin role ni free va a principal; catch_all sin role ni free va a catch-all; unknown o error a reverificar; y todo lo demás a excluidos, con su motivo.</p><p>Paso 4: agrega la fecha de verificación a cada fila.</p><p>Paso 5: te entrega un resumen con conteos y porcentajes.</p><div class="cue"><b>Demostración</b>Si puedes, muestra este prompt funcionando con una base de prueba y la llave de demostración. Que se vea cómo Claude escribe el script, lo corre y entrega el resumen.</div><p>Dos buenas prácticas que están en la diapositiva: revisa el resumen antes de seguir, porque si ves 40 % de inválidos algo está mal con la fuente; y guarda el script para reutilizarlo con cada base nueva.</p></aside></section><section class="slide t-code"><div class="slide-inner"><div class="std"><p class="kicker">Cerrar el ciclo</p><h2>Supresión sincronizada con Smartlead</h2><div class="code-full"><div class="code-col"><pre><code>Prompt para Claude (Smartlead conectado):
+
+&quot;Toma excluidos.csv y quédate con las filas cuyo motivo sea
+&#x27;invalid&#x27;, &#x27;disposable&#x27;, &#x27;rebote duro&#x27; u &#x27;oposición&#x27;.
+Agrega esos correos a la lista de bloqueo global de
+Smartlead (add_domain_block_list), en lotes, y confírmame
+cuántos se agregaron.
+Para motivo &#x27;oposición&#x27;, si la persona pidió no recibir
+correos de nuestra empresa, agrega el correo exacto,
+no el dominio completo.&quot;</code></pre><pre><code># Equivalente por API REST de Smartlead
+POST https://server.smartlead.ai/api/v1/leads/add-domain-block-list?api_key=$KEY
+{ &quot;domain_block_list&quot;: [&quot;persona@empresa.cl&quot;, &quot;dominio-invalido.cl&quot;] }</code></pre></div></div></div></div><div class="slide-brand">Avanza<b>Smart</b> · M5 · Verificación e higiene</div><aside class="notes"><p>La última pieza es cerrar el ciclo con Smartlead.</p><p>La supresión no sirve si vive en un archivo que nadie mira. Tiene que estar dentro de la herramienta de envío, para que Smartlead nunca le escriba a alguien que ya excluiste.</p><p>El prompt le pide a Claude, con Smartlead conectado, que tome el archivo de excluidos, se quede con los motivos inválido, desechable, rebote duro y oposición, y agregue esos correos a la lista de bloqueo global en lotes. Al final te confirma cuántos agregó.</p><p>Fíjate en un detalle importante del prompt: cuando el motivo es oposición, se bloquea el correo exacto, no el dominio completo. ¿Por qué? Porque si Camila Rojas pidió no recibir correos tuyos, eso no significa que nadie más de su empresa pueda recibirlos. Si bloqueas todo el dominio, pierdes una cuenta entera por una sola persona.</p><p>Abajo tienes el equivalente por la API REST de Smartlead, por si prefieres automatizarlo sin pasar por el conector.</p><div class="cue"><b>Idea clave</b>Con esto completas el circuito de datos: encuentras contactos con Prospeo y Apify, los verificas con MillionVerifier, separas por política, y lo que no debe recibir correos queda bloqueado en Smartlead. En el próximo módulo empezamos con la parte que más le gusta a todo el mundo: escribir el correo.</div></aside></section></div></div>
+<div class="navbar"><button id="bPrev" aria-label="Anterior">←</button><span id="counter"></span><button id="bNext" aria-label="Siguiente">→</button></div>
+<div id="progress"><div></div></div>
+<div id="notesModal" role="dialog" aria-modal="true" aria-labelledby="nmTitle"><div class="nm-box"><div class="nm-head"><div><div class="nm-kicker">Guion del profesor · <span id="nmNum"></span></div><div id="nmTitle"></div></div><div class="nm-actions"><button id="nmPrev" title="Diapositiva anterior">←</button><button id="nmNext" title="Diapositiva siguiente">→</button><button id="nmPop" title="Abrir en otra ventana">↗ Ventana</button><button id="nmClose" title="Cerrar (Esc)">✕</button></div></div><div id="notesBody"></div></div></div>
+<div id="toast"></div>
+<script>(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var deck=document.getElementById('deck'),stage=document.getElementById('stage');
+var cur=0,root=document.documentElement;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function fit(){var w=stage.clientWidth-24,h=stage.clientHeight-24;var s=Math.min(w/1280,h/720);deck.style.transform='scale('+s+')'}
+function show(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
+document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;
+document.querySelector('#progress div').style.width=((cur+1)/slides.length*100)+'%';
+renderNotes();
+if(history.replaceState)history.replaceState(null,'','#'+(cur+1))}
+var modal=document.getElementById('notesModal'),pop=null,notesOn=false;
+function noteData(){var s=slides[cur],n=s.querySelector('.notes'),t=s.querySelector('h1,h2,blockquote');
+return {num:'Diapositiva '+(cur+1)+' de '+slides.length,title:t?t.textContent:'Diapositiva '+(cur+1),body:n&&n.innerHTML?n.innerHTML:'<p><em>Sin guion para esta diapositiva.</em></p>'}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},5000)}
+var POPCSS=document.querySelector('style').textContent.split('*{box-sizing')[0];
+function popWrite(){if(!pop||pop.closed)return;var d=noteData(),doc=pop.document;
+if(!doc.getElementById('pb')){doc.open();doc.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guion del profesor</title><link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet"><style>'+POPCSS+'body{margin:0;background:var(--bg);color:var(--text);font-family:Arimo,Arial,sans-serif}header{position:sticky;top:0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--bg-subtle);border-bottom:1px solid var(--border)}#pk{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ff851d}#pt{font-family:Ubuntu,sans-serif;font-weight:700;font-size:20px}header button{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text)}#pb{padding:20px 28px 40px;font-size:19px;line-height:1.7;max-width:900px}#pb p{margin:0 0 14px}.cue{margin:14px 0;padding:12px 16px;border-left:4px solid #ef375c;background:var(--bg-subtle);border-radius:0 10px 10px 0}.cue b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ef375c;margin-bottom:4px}code{background:var(--bg-subtle);padding:1px 5px;border-radius:5px}</style></head><body><header><div><div id="pk"></div><div id="pt"></div></div><div><button id="pp">←</button> <button id="pn">→</button></div></header><div id="pb"></div></body></html>');doc.close();
+doc.getElementById('pp').onclick=function(){show(cur-1)};doc.getElementById('pn').onclick=function(){show(cur+1)};
+doc.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();show(cur+1)}else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();show(cur-1)}});
+var th=root.getAttribute('data-theme');if(th)doc.documentElement.setAttribute('data-theme',th)}
+doc.getElementById('pk').textContent='Guion del profesor · '+d.num;doc.getElementById('pt').textContent=d.title;doc.getElementById('pb').innerHTML=d.body;pop.document.title='Guion · '+d.num;doc.getElementById('pb').scrollTop=0;pop.scrollTo(0,0)}
+function renderNotes(){var d=noteData();document.getElementById('nmNum').textContent=d.num;document.getElementById('nmTitle').textContent=d.title;var b=document.getElementById('notesBody');b.innerHTML=d.body;b.scrollTop=0;popWrite()}
+function openModal(){modal.classList.add('open');notesOn=true;document.getElementById('bNotes').classList.add('on');renderNotes()}
+function closeModal(){modal.classList.remove('open');document.getElementById('bNotes').classList.remove('on')}
+function toggleNotes(){if(modal.classList.contains('open')){closeModal();notesOn=!!(pop&&!pop.closed)}else openModal()}
+function openPop(){try{pop=window.open('','guion_profesor','width=760,height=900')}catch(e){pop=null}
+if(!pop){toast('Tu navegador bloqueó la ventana del guion. Permite ventanas emergentes para esta página o usa el botón «Guion».');openModal();return false}
+notesOn=true;closeModal();try{pop.document.getElementById('pb')||null}catch(e){}popWrite();try{pop.focus()}catch(e){}document.getElementById('bPop').classList.add('on');return true}
+var themes=['system','light','dark'],ti=0;
+function theme(t){if(t==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);try{if(pop&&!pop.closed){if(t==='system')pop.document.documentElement.removeAttribute('data-theme');else pop.document.documentElement.setAttribute('data-theme',t)}}catch(e){}ti=themes.indexOf(t);store('deckTheme',t);
+document.getElementById('bTheme').textContent=(t==='system'?'◑ Sistema':t==='light'?'○ Light':'● Dark')}
+function nextTheme(){theme(themes[(ti+1)%3])}
+function index(){var ov=document.getElementById('idx');if(ov){ov.remove();return}
+ov=document.createElement('div');ov.id='idx';ov.style.cssText='position:fixed;inset:44px 0 48px 0;background:var(--bg);z-index:40;overflow:auto;padding:20px 16px';
+var h='<div style="max-width:900px;margin:0 auto"><p class="kicker">Índice de diapositivas</p><ol style="padding-left:24px;line-height:1.9;font-size:15px">';
+slides.forEach(function(s,i){var t=s.querySelector('h1,h2,blockquote');h+='<li><a href="#'+(i+1)+'" data-i="'+i+'" style="color:var(--text);text-decoration:none">'+(t?t.textContent:'Diapositiva '+(i+1))+'</a></li>'});
+ov.innerHTML=h+'</ol></div>';document.body.appendChild(ov);
+ov.addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();show(+a.dataset.i);ov.remove()}})}
+document.getElementById('bNext').onclick=function(){show(cur+1)};
+document.getElementById('bPrev').onclick=function(){show(cur-1)};
+document.getElementById('bNotes').onclick=toggleNotes;
+document.getElementById('nmClose').onclick=function(){closeModal();notesOn=!!(pop&&!pop.closed)};
+document.getElementById('nmPrev').onclick=function(){show(cur-1)};document.getElementById('nmNext').onclick=function(){show(cur+1)};
+document.getElementById('nmPop').onclick=openPop;document.getElementById('bPop').onclick=openPop;
+modal.addEventListener('click',function(e){if(e.target===modal){closeModal();notesOn=!!(pop&&!pop.closed)}});
+document.getElementById('bTheme').onclick=nextTheme;
+document.getElementById('bGrid').onclick=index;
+function enterFs(){var wantNotes=notesOn||modal.classList.contains('open');
+if(wantNotes&&!(pop&&!pop.closed))openPop();closeModal();
+var el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
+if(rq){try{var r=rq.call(el);if(r&&r.catch)r.catch(function(){document.body.classList.add('fs');fit();toast('El navegador no permitió pantalla completa aquí. Abre la presentación desde el índice en una pestaña propia o presiona F11.')})}catch(e){document.body.classList.add('fs')}}else document.body.classList.add('fs');
+setTimeout(function(){try{window.focus()}catch(e){}},300)}
+function exitFs(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}document.body.classList.remove('fs');fit()}
+document.getElementById('bFull').onclick=function(){if(document.fullscreenElement||document.webkitFullscreenElement||document.body.classList.contains('fs'))exitFs();else enterFs()};
+document.addEventListener('fullscreenchange',function(){if(document.fullscreenElement)document.body.classList.add('fs');else document.body.classList.remove('fs');setTimeout(fit,50)});
+window.addEventListener('beforeunload',function(){try{if(pop&&!pop.closed)pop.close()}catch(e){}});
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;
+if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();show(cur+1)}
+else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();show(cur-1)}
+else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+else if(e.key==='n'||e.key==='N')toggleNotes();else if(e.key==='t'||e.key==='T')nextTheme();
+else if(e.key==='g'||e.key==='G')index();else if(e.key==='v'||e.key==='V')openPop();
+else if(e.key==='Escape'){if(modal.classList.contains('open')){closeModal();notesOn=!!(pop&&!pop.closed)}else if(document.body.classList.contains('fs'))exitFs()}else if(e.key==='f'||e.key==='F')document.getElementById('bFull').click()});
+var tx=null;stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10);if(!isNaN(h)&&h-1!==cur)show(h-1)});
+var t=store('deckTheme');theme(t&&themes.indexOf(t)>-1?t:'system');
+fit();var h=parseInt(location.hash.slice(1),10);slides[0].classList.add('active');show(isNaN(h)?0:h-1);
+})();
+</script></body></html>

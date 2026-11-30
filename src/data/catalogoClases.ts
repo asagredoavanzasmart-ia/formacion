@@ -27,9 +27,24 @@ export interface Formacion {
   description: string;
   category: string;
   iconKey: ClaseIconKey;
+  /** Formación autónoma (HTML propio en public/): ruta relativa a la base del sitio. Se abre tal cual. */
+  enlace?: string;
+  /** Rótulos breves que se muestran en la tarjeta de una formación con enlace (p. ej. «9 módulos»). */
+  datos?: readonly string[];
 }
 
 export const formaciones: readonly Formacion[] = [
+  {
+    id: 'cold-email-b2b',
+    title: 'Cold Email B2B para empresas',
+    subtitle: 'Formación en nueve módulos',
+    description:
+      'Construir y operar un sistema propio de prospección: estrategia, infraestructura, datos, mensajes, operación en Smartlead y cumplimiento de la Ley 21.719, con Claude conectado a cada plataforma.',
+    category: 'Formación',
+    iconKey: 'ventas',
+    enlace: 'formaciones/cold-email-b2b/index.html',
+    datos: ['9 módulos', '35 clases y anexos', '219 diapositivas'],
+  },
   {
     id: 'comunicacion-efectiva',
     title: 'Comunicación efectiva',

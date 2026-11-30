@@ -146,7 +146,15 @@ function AjustarAlto({ activo, children }: { activo: boolean; children: React.Re
 }
 
 export default function App() {
-  const [isDark, setIsDark] = useState(false);
+  // El tema se comparte con las formaciones en HTML propio (public/formaciones) por la clave 'deckTheme'.
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      const t = localStorage.getItem('deckTheme');
+      if (t === 'dark' || t === 'light') return t === 'dark';
+      if (t === 'system') return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch { /* sin almacenamiento: tema claro */ }
+    return false;
+  });
   // null = se muestra la portada del repositorio; con id = se muestra esa clase
   const [activeClassId, setActiveClassId] = useState<string | null>(null);
   const [slidesOrder, setSlidesOrder] = useState(initialSlides);
@@ -294,6 +302,7 @@ export default function App() {
   }, [currentSlideIndex, activeClassId, slidesOrder]);
 
   useEffect(() => {
+    try { localStorage.setItem('deckTheme', isDark ? 'dark' : 'light'); } catch { /* sin almacenamiento */ }
     if (isDark) {
       document.documentElement.classList.add('dark');
     } else {
