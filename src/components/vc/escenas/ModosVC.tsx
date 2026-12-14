@@ -1,5 +1,5 @@
 import React from 'react';
-import { useEscenaVC, Lienzo, Rotulo, Letrero, Txt, BarcoModos, pesosModo, e1, sm, lerp, tono, useMovil, NARANJA, ROSA, VERDE, GRIS } from './kitVC';
+import { useEscenaVC, Lienzo, Rotulo, Letrero, Txt, BarcoModos, pesosModo, fasesBarco, e1, sm, lerp, tono, useMovil, NARANJA, ROSA, VERDE, GRIS } from './kitVC';
 import type { PropsCE, PesosModo } from './kitVC';
 
 /**
@@ -21,7 +21,9 @@ export const ModosVC: React.FC<PropsCE> = ({ isDark, marcas, pregunta, estatico 
     [m('regla'), 'Una regla'], [m('brecha'), 'Se compra si hay brecha'], [m('crecimiento'), 'Crecimiento'], [m('problemas'), 'Problemas'],
     [m('equilibrio'), 'Equilibrio'], [m('exceso'), 'Exceso de confianza'],
   ];
-  const k = pesosModo(t, [[0, 'equi'], [m('crecimiento'), 'crec'], [m('problemas'), 'prob'], [m('equilibrio'), 'equi'], [m('exceso'), 'exce']]);
+  const cambios: [number, keyof PesosModo][] = [[0, 'equi'], [m('crecimiento'), 'crec'], [m('problemas'), 'prob'], [m('equilibrio'), 'equi'], [m('exceso'), 'exce']];
+  const k = pesosModo(t, cambios);
+  const fases = fasesBarco(t, cambios);
   const modoVis = t >= m('crecimiento');
   // Nivel de la realidad: antes del primer modo coincide con lo deseado.
   const tot = k.crec + k.prob + k.equi + k.exce || 1;
@@ -69,7 +71,7 @@ export const ModosVC: React.FC<PropsCE> = ({ isDark, marcas, pregunta, estatico 
       )}
 
       {/* el barco de la diapositiva original */}
-      <BarcoModos x={745} y={460} w={790} h={540} t={t} k={k} isDark={isDark} id={ID} op={e1(t, m('barco'))} />
+      <BarcoModos x={745} y={460} w={790} h={540} t={t} k={k} fases={fases} isDark={isDark} id={ID} op={e1(t, m('barco'))} />
 
       {/* lo que dice cada modo */}
       {actual && !(actual[1] === 'Tres salidas' && !movil && t >= m('salidas') + 1.2) && <Letrero key={actual[1]} x={745} y={800} texto={actual[1]} fondo={actual[2]} id={ID} op={e1(t, actual[0])} tam={26} />}

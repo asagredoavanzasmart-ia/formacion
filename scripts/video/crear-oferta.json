@@ -1,0 +1,22 @@
+{
+  "clase": "crear-oferta",
+  "url": "http://127.0.0.1:3000/formacion/",
+  "audio": "src/audios_clase/crear-oferta.mp3",
+  "salida": "salida/videos/crear-oferta/horizontal",
+  "fps": 30,
+  "ancho": 1920,
+  "alto": 1080,
+  "vista": 1440,
+  "segundosEncabezado": 3,
+  "segundosCola": 1,
+  "lecciones": [
+    {
+      "carpeta": "Parte 1",
+      "nombre": "01 Crea tu oferta B2B",
+      "primera": "Inicio",
+      "inicio": 0,
+      "fin": 355.5,
+      "portadaSeg": 330
+    }
+  ]
+}

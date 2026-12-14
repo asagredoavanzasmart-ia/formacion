@@ -196,7 +196,7 @@ export const procesos = pag({
   anclas: {
     etapa: 'cada etapa tiene', responsable: 'un responsable', ingreso: 'el ingreso de la oportunidad', ganado: 'ganado que dispara', perdido: 'y perdido',
     quien: 'quién hace qué y cuándo', reglas: 'fijar reglas', linea: 'primera o a segunda línea', metricas: 'se ponen métricas', automatiza: 'el crm automatiza',
-    gerencia: 'es la gerencia la que dirige', caras: 'dos caras', profesional: 'manda la profesional', importa: 'su negocio te importa',
+    gerencia: 'es la gerencia la que dirige', caras: 'dos caras', profesional: 'manda la profesional', racional: 'debe ser racional', cargo: 'con su cargo', empatia: 'algo de empatía', importa: 'su negocio te importa',
   },
   tarjetas: [
     { rotulo: 'Cada etapa', texto: 'Regla de avance, acción de salida, automatización y responsable.', frase: 'cada etapa tiene' },

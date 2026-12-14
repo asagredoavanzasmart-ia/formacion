@@ -114,6 +114,15 @@ export const catalogoClases: readonly ClaseCatalogo[
     iconKey: 'ventas',
   },
   {
+    id: 'cold-email',
+    title: 'Correo en frío B2B',
+    subtitle: 'Lo que separa al promedio del 10 % superior',
+    description:
+      'Con 85 millones de correos de Gong, el estado del correo en frío 2026 de SmartReach y el experimento de Le Plaisir: entregabilidad, listas por señales, asunto, largo, personalización, oferta, seguimiento y multicanal, con las cifras que llevan una estrategia al éxito o al fracaso.',
+    category: 'Ventas',
+    iconKey: 'ventas',
+  },
+  {
     id: 'crm-pymes',
     title: 'CRM en pymes',
     subtitle: 'Los seis errores que lo hacen fracasar',

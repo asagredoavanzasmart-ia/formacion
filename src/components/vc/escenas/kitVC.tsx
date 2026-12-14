@@ -138,24 +138,50 @@ export const Propuesta: React.FC<{ x: number; y: number; s?: number; op?: number
 export type PesosModo = { crec: number; prob: number; equi: number; exce: number };
 const CIELO = { crec: '#3b82f6', prob: '#ef4444', equi: '#10b981', exce: '#a855f7' };
 
-export const BarcoModos: React.FC<{ x: number; y: number; w: number; h: number; t: number; k: PesosModo; isDark: boolean; id: string; op?: number }> = ({ x, y, w, h, t, k, isDark, id, op = 1 }) => {
+/* Velocidades del mar según el modo (fracción del ancho por segundo; positivo = hacia la izquierda, como si el barco
+   avanzara a la derecha). En exceso de confianza todo corre hacia atrás: olas, espuma y nubes. */
+type Fases = { f1: number; f2: number; fn: number; fc: number };
+const velMar = (k: PesosModo): Fases => {
+  const tot = k.crec + k.prob + k.equi + k.exce || 1;
+  const px = k.exce / tot;
+  const per = (8 * k.crec + 4 * k.prob + 6 * k.equi + 2 * k.exce) / tot;
+  return { f1: 1 / per + 0.45 * px, f2: -(1 - px) / (per + 2) + 1.3 * px, fn: 0.012 + 0.4 * px, fc: 0.1 + 1.7 * px };
+};
+/* Fases acumuladas: se integra la velocidad en el tiempo, así un cambio de modo acelera o frena el mar de forma
+   continua, sin el salto que produce multiplicar el tiempo por una velocidad nueva. */
+export const fasesBarco = (t: number, cambios: [number, keyof PesosModo][]): Fases => {
+  const f: Fases = { f1: 0, f2: 0, fn: 0, fc: 0 };
+  const dt = 1 / 30;
+  for (let s = 0; s < t; s += dt) {
+    const paso = Math.min(dt, t - s);
+    const v = velMar(pesosModo(s + paso / 2, cambios));
+    f.f1 += v.f1 * paso; f.f2 += v.f2 * paso; f.fn += v.fn * paso; f.fc += v.fc * paso;
+  }
+  return f;
+};
+const frac = (v: number) => ((v % 1) + 1) % 1;
+
+export const BarcoModos: React.FC<{ x: number; y: number; w: number; h: number; t: number; k: PesosModo; isDark: boolean; id: string; op?: number; fases?: Fases }> = ({ x, y, w, h, t, k, isDark, id, op = 1, fases }) => {
   if (op < 0.01) return null;
   const total = k.crec + k.prob + k.equi + k.exce || 1;
   const p = { crec: k.crec / total, prob: k.prob / total, equi: k.equi / total, exce: k.exce / total };
+  const F = fases ?? (() => { const v = velMar(k); return { f1: t * v.f1, f2: t * v.f2, fn: t * v.fn, fc: t * v.fc }; })();
   // Pose del barco (los mismos valores de la diapositiva, escalados al recuadro: 1 px original = 2,2 unidades).
   const E = 2.2;
   const by = (28 * p.prob + 4 * p.exce + 18 * (p.crec + p.equi)) * E;
   const br = 15 * p.prob - 15 * p.exce;
   const bx = (20 * p.exce - 30 * p.crec) * E;
   const per = 8 * p.crec + 4 * p.prob + 6 * p.equi + 2 * p.exce;
-  const ola = Math.sin((t * 2 * Math.PI) / per);
+  void per;
+  const ola = Math.sin(2 * Math.PI * F.f1) * (1 - 0.4 * p.exce) + 0.6 * p.exce * Math.sin(t * 9);
   const casco = isDark ? '#e2e8f0' : '#334155';
   const cab = isDark ? '#94a3b8' : '#cbd5e1';
   const vid = isDark ? '#38bdf8' : '#0ea5e9';
   const naranjo = isDark ? '#f59e0b' : '#d97706';
   const franja = p.prob > 0.5 ? CIELO.prob : p.crec > 0.5 ? CIELO.crec : p.exce > 0.5 ? CIELO.exce : CIELO.equi;
-  const desp = (t / per) % 1;
-  const desp2 = (t / (per + 2)) % 1;
+  const desp = frac(F.f1);
+  const desp2 = frac(F.f2);
+  const nubeC = isDark ? '#cbd5e1' : '#ffffff';
   const grua = 0.5 - 0.5 * Math.cos((t * 2 * Math.PI) / 4);
   const WL = h * 0.68;
   return (
@@ -169,6 +195,20 @@ export const BarcoModos: React.FC<{ x: number; y: number; w: number; h: number; 
       <g clipPath={`url(#${id}-mar)`}>
         <rect width={w} height={h} fill={isDark ? '#1e3a8a' : '#dbeafe'} opacity={isDark ? 0.2 : 0.5} />
         {(['crec', 'prob', 'equi', 'exce'] as const).map((m) => p[m] > 0.01 && <rect key={m} width={w} height={h} fill={`url(#${id}-cielo-${m})`} opacity={p[m]} />)}
+
+        {/* nubes: siempre derivan hacia atrás; en exceso de confianza pasan rápidas y se estiran con la velocidad */}
+        {[[0, 0.12, 1], [0.27, 0.24, 0.7], [0.52, 0.08, 0.85], [0.78, 0.2, 0.6]].map(([d, fy, s], j) => {
+          const u = frac(F.fn * (1 + 0.25 * j) + d);
+          const cx = w * 1.2 - u * w * 1.4;
+          const est = 1 + 0.55 * p.exce;
+          return (
+            <g key={`n${j}`} transform={`translate(${cx} ${h * fy}) scale(${s * est} ${s})`} opacity={(isDark ? 0.35 : 0.75) * (0.55 + 0.45 * p.exce)}>
+              <ellipse cx={0} cy={0} rx={70} ry={22} fill={nubeC} />
+              <circle cx={-22} cy={-12} r={26} fill={nubeC} /><circle cx={18} cy={-18} r={32} fill={nubeC} />
+              {p.exce > 0.01 && <rect x={74} y={-4} width={70 * p.exce} height={5} rx={2.5} fill={nubeC} opacity={0.6 * p.exce} />}
+            </g>
+          );
+        })}
 
         {/* puerto en construcción (crecimiento) */}
         {p.crec > 0.01 && (
@@ -222,6 +262,16 @@ export const BarcoModos: React.FC<{ x: number; y: number; w: number; h: number; 
               )}
               <path d="M15 85 L145 85" stroke={franja} strokeWidth={4} />
             </g>
+            {/* humo del motor a toda máquina: bocanadas que el viento arrastra hacia atrás, en coordenadas del mundo */}
+            {p.exce > 0.01 && (
+              <g transform={`rotate(${-(br + ola)} 91 20)`}>
+                {[0, 1, 2, 3, 4].map((j) => {
+                  const u = frac(t / 1.1 + j / 5);
+                  const r = 5 + 12 * u;
+                  return <ellipse key={`h${j}`} cx={91 - 120 * u} cy={18 - 16 * u - 4 * Math.sin(u * 6 + j)} rx={r * (1 + 1.2 * u)} ry={r} fill={isDark ? '#cbd5e1' : '#7c8798'} opacity={0.9 * (1 - u) * Math.min(1, u * 6) * p.exce} />;
+                })}
+              </g>
+            )}
             {p.prob > 0.01 && [[0, 1.5, 60, 2, -30, 0.8], [0.5, 1.8, 80, 2.5, -40, 0.6]].map(([de, d, dy, sc, dx, o], j) => {
               const u = (((t - de) / d) % 1 + 1) % 1;
               return <circle key={j} cx={96 + dx * u} cy={26 - dy * u} r={(8 + 4 * j) * (0.5 + (sc - 0.5) * u)} fill={isDark ? '#cbd5e1' : '#3a3a3a'} opacity={o * Math.sin(Math.PI * u) * p.prob} />;
@@ -230,12 +280,34 @@ export const BarcoModos: React.FC<{ x: number; y: number; w: number; h: number; 
         </g>
 
         {/* agua: dos capas de olas que avanzan en sentidos opuestos */}
-        <g transform={`translate(${-w * desp} ${WL - 64})`}>
-          {[0, 1].map((j) => <path key={j} transform={`translate(${j * w} 0) scale(${w / 1200} 1.6)`} d="M0,40 C150,43.6 350,36.4 600,40 C850,43.6 1050,36.4 1200,40 L1200,200 L0,200 Z" fill={isDark ? 'rgba(59,130,246,0.4)' : 'rgba(96,165,250,0.5)'} />)}
+        <g transform={`translate(${-w * desp} ${WL - 64})`} opacity={isDark ? 0.4 : 0.5}>
+          {[0, 1].map((j) => <path key={j} transform={`translate(${j * w - j * 2} 0) scale(${(w + 3) / 1200} 1.6)`} d="M0,40 C150,43.6 350,36.4 600,40 C850,43.6 1050,36.4 1200,40 L1200,200 L0,200 Z" fill={isDark ? '#3b82f6' : '#60a5fa'} />)}
         </g>
-        <g transform={`translate(${-w + w * desp2} ${WL + 34 - 96})`}>
-          {[0, 1].map((j) => <path key={j} transform={`translate(${j * w} 0) scale(${w / 1200} 1.6)`} d="M0,60 C200,40 400,80 600,60 C800,40 1000,80 1200,60 L1200,200 L0,200 Z" fill={isDark ? 'rgba(37,99,235,0.6)' : 'rgba(59,130,246,0.7)'} />)}
+        <g transform={`translate(${-w * desp2} ${WL + 34 - 96})`} opacity={isDark ? 0.6 : 0.7}>
+          {[0, 1].map((j) => <path key={j} transform={`translate(${j * w - j * 2} 0) scale(${(w + 3) / 1200} 1.6)`} d="M0,60 C200,40 400,80 600,60 C800,40 1000,80 1200,60 L1200,200 L0,200 Z" fill={isDark ? '#2563eb' : '#3b82f6'} />)}
         </g>
+
+        {/* a toda velocidad: oleaje corto y picado que corre hacia atrás, con crestas de espuma estiradas */}
+        {p.exce > 0.01 && (
+          <g opacity={p.exce}>
+            <g transform={`translate(${-w * frac(F.fc)} ${WL + 4})`} opacity={isDark ? 0.55 : 0.45}>
+              {[0, 1].map((j) => {
+                const n = 10, a = w / n;
+                let d = `M ${j * w} 18`;
+                for (let i = 0; i < n; i++) { const x0 = j * w + i * a; d += ` Q ${x0 + a * 0.3} ${-2} ${x0 + a * 0.55} 8 T ${x0 + a} 18`; }
+                d += ` L ${(j + 1) * w} 90 L ${j * w} 90 Z`;
+                return <path key={j} d={d} fill={isDark ? '#1e40af' : '#2563eb'} />;
+              })}
+            </g>
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => {
+              const u = frac(F.fc * 1.3 + j / 8);
+              const lx = w * 1.1 - u * w * 1.25;
+              const ly = WL + 18 + (j % 3) * 22;
+              const lw = 40 + 30 * (j % 2);
+              return <rect key={`e${j}`} x={lx} y={ly} width={lw} height={5} rx={2.5} fill="#fff" opacity={0.75 * Math.sin(Math.PI * u)} />;
+            })}
+          </g>
+        )}
       </g>
     </g>
   );

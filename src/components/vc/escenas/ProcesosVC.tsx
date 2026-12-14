@@ -19,7 +19,8 @@ export const ProcesosVC: React.FC<PropsCE> = ({ isDark, marcas, pregunta, estati
   const movil = useMovil();
   const rot: [number, string][] = [
     [m('etapa'), 'Cada etapa'], [m('ingreso'), 'De la entrada a las dos salidas'], [m('quien'), 'Quién hace qué y cuándo'], [m('metricas'), 'Métricas'],
-    [m('gerencia'), 'La gerencia dirige'], [m('caras'), 'Dos caras'],
+    [m('gerencia'), 'La gerencia dirige'], [m('caras'), 'Dos caras del cliente'], [m('profesional'), 'Manda la profesional'],
+    [m('racional'), 'Racional y con beneficios'], [m('empatia'), 'Con algo de empatía'], [m('importa'), 'Su negocio te importa'],
   ];
   const ATR = ['Regla de avance', 'Acción de salida', 'Automatización', 'Responsable'];
   const caja = (x: number, y: number, w: number, h: number, fill: string, op: number, children?: React.ReactNode) => op > 0.01 && (
@@ -87,19 +88,74 @@ export const ProcesosVC: React.FC<PropsCE> = ({ isDark, marcas, pregunta, estati
 
       {/* 3 · dos caras */}
       <Toma t={t} a={m('caras')} b={fin + 1} cy={470}>
-        <g transform="translate(600 470)" opacity={e1(t, m('caras'))}>
-          <path d="M -60 260 L -60 90 Q -60 30 0 30 L 0 260 Z" fill={ROSA} opacity={1 - 0.5 * prof} />
-          <path d="M 0 30 Q 60 30 60 90 L 60 260 L 0 260 Z" fill={AZUL_M} />
-          <path d="M -12 34 L 12 34 L 16 140 L 0 160 L -16 140 Z" fill="#fff" opacity={0.9} transform="translate(30 0)" />
-          <path d="M 0 -160 A 110 110 0 0 0 0 60 Z" fill="#f7c4a0" opacity={1 - 0.4 * prof} />
-          <path d="M 0 -160 A 110 110 0 0 1 0 60 Z" fill="#e8b48f" />
-          <circle cx={-40} cy={-60} r={9} fill="#3b2a20" /><path d="M -60 -10 Q -40 10 -20 -10" stroke="#3b2a20" strokeWidth={5} fill="none" />
-          <rect x={20} y={-76} width={50} height={32} rx={8} fill="none" stroke="#1f2937" strokeWidth={6} /><circle cx={45} cy={-60} r={7} fill="#3b2a20" />
-          <path d="M 22 -4 H 62" stroke="#3b2a20" strokeWidth={5} />
-        </g>
-        {t >= m('caras') && <><Letrero x={330} y={300} texto="Humana" fondo={ROSA} id={ID} op={e1(t, m('caras') + 0.6)} tam={26} /><Letrero x={870} y={300} texto="Profesional" fondo={AZUL_M} id={ID} op={e1(t, m('caras') + 1.2)} tam={26 + 8 * prof} /></>}
-        {t >= m('profesional') && <Letrero x={870} y={620} texto="Beneficios para su cargo" fondo={AZUL_M} id={ID} op={e1(t, m('profesional') + 0.8)} tam={24} />}
-        {t >= m('importa') && <g opacity={e1(t, m('importa'))}><Corazon x={330} y={560} s={0.8} /><Letrero x={330} y={680} texto="Su negocio te importa" fondo={ROSA} id={ID} tam={24} /></g>}
+        {(() => {
+          // Un solo cliente con dos aros: el humano (rosa, izquierda) y el profesional (azul, derecha). Cuando manda la
+          // profesional, su aro engorda y el humano se adelgaza; con la empatía el corazón viaja y se suma al maletín.
+          const cx = 600, cy = 560, R = 230;
+          const dibuja = sm(t, m('caras'), m('caras') + 1.2);
+          const vuelve = sm(t, m('importa'), m('importa') + 1);
+          const gH = 16 - 8 * prof + 4 * vuelve, gP = 16 + 10 * prof;
+          const arco = (lado: number) => `M ${cx} ${cy - R} A ${R} ${R} 0 0 ${lado > 0 ? 1 : 0} ${cx} ${cy + R}`;
+          const L = Math.PI * R;
+          const vuela = sm(t, m('empatia'), m('empatia') + 1.6);
+          const q = (u: number): [number, number] => { const a = (1 - u) ** 2, b = 2 * u * (1 - u), d = u * u; return [a * 220 + b * 600 + d * 1030, a * 420 + b * 170 + d * 372]; };
+          const [hx, hy] = q(vuela);
+          const late = 1 + 0.07 * Math.sin(t * 5);
+          const LISTA: [string, string][] = [['racional', 'Racional'], ['racional', 'Con beneficios'], ['cargo', 'Para su cargo']];
+          return (
+            <g opacity={e1(t, m('caras'))}>
+              {/* aros */}
+              <path d={arco(-1)} fill="none" stroke={ROSA} strokeWidth={gH} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - dibuja)} opacity={0.85 - 0.35 * prof + 0.25 * vuelve} />
+              <path d={arco(1)} fill="none" stroke={AZUL_M} strokeWidth={gP} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - dibuja)} />
+              {[0, 1, 2].map((k) => { const a = Math.PI / 2 + Math.PI * (((t * 0.18 + k / 3) % 1)); return <circle key={`h${k}`} cx={cx + R * Math.cos(a)} cy={cy - R * Math.sin(a) * -1} r={7} fill={ROSA} opacity={dibuja * (0.9 - 0.5 * prof)} />; })}
+              {[0, 1, 2].map((k) => { const a = -Math.PI / 2 + Math.PI * (((t * 0.18 + k / 3) % 1)); return <circle key={`p${k}`} cx={cx + R * Math.cos(a)} cy={cy + R * Math.sin(a)} r={7 + 3 * prof} fill={AZUL_M} opacity={dibuja} />; })}
+              <Persona id={ID} x={cx} y={748} s={1.45} cuerpo={AZUL_M} corbata />
+
+              {/* medallón humano */}
+              <g opacity={e1(t, m('caras') + 0.5)}>
+                <circle cx={220} cy={420} r={88} fill={c.panel} style={{ filter: `drop-shadow(0 6px 14px rgba(0,0,0,${c.sombra}))` }} />
+                <circle cx={220} cy={420} r={88} fill="none" stroke={ROSA} strokeWidth={6} opacity={0.5 + 0.5 * (1 - prof) + 0.4 * vuelve} />
+                {vuela < 0.02 && <Corazon x={220} y={418} s={1.5 * late} />}
+                {vuela >= 0.02 && <Corazon x={220} y={418} s={1.5 * (1 + (late - 1) * vuelve)} op={0.25 + 0.75 * vuelve} />}
+                <Letrero x={220} y={560} texto="Humana" fondo={ROSA} id={ID} tam={26} />
+              </g>
+
+              {/* medallón profesional: maletín con un gráfico que sube */}
+              <g opacity={e1(t, m('caras') + 1.1)}>
+                <circle cx={980} cy={420} r={88 + 8 * prof} fill={c.panel} style={{ filter: `drop-shadow(0 6px 14px rgba(0,0,0,${c.sombra}))` }} />
+                <circle cx={980} cy={420} r={88 + 8 * prof} fill="none" stroke={AZUL_M} strokeWidth={6 + 3 * prof} />
+                <g transform={`translate(980 430) scale(${1 + 0.12 * prof})`}>
+                  <rect x={-22} y={-50} width={44} height={20} rx={8} fill="none" stroke="#1e3a8a" strokeWidth={7} />
+                  <rect x={-50} y={-36} width={100} height={70} rx={12} fill={AZUL_M} />
+                  <rect x={-50} y={-36} width={100} height={22} rx={10} fill="#1e40af" />
+                  <rect x={-8} y={-18} width={16} height={12} rx={3} fill="#fbbf24" />
+                  {[0, 1, 2].map((k) => <rect key={k} x={-30 + k * 22} y={24 - (14 + k * 10) * sm(t, m('racional') + 0.3 * k, m('racional') + 0.6 + 0.3 * k)} width={14} height={(14 + k * 10) * sm(t, m('racional') + 0.3 * k, m('racional') + 0.6 + 0.3 * k)} rx={3} fill="#fff" opacity={0.9} />)}
+                </g>
+                <Letrero x={980} y={560} texto="Profesional" fondo={AZUL_M} id={ID} tam={26 + 6 * prof} />
+              </g>
+
+              {/* lo que pide la cara profesional */}
+              {LISTA.map(([n, l], k) => {
+                const op = e1(t, m(n) + (k === 1 ? 0.8 : 0));
+                return op < 0.01 ? null : (
+                  <g key={l} opacity={op}>
+                    <Visto x={900} y={640 + k * 52} r={16} color={AZUL_M} />
+                    <Txt f="a" x={928} y={649 + k * 52} fontSize={24} fill={c.texto}>{l}</Txt>
+                  </g>
+                );
+              })}
+
+              {/* la empatía viaja y se suma */}
+              {vuela >= 0.02 && (
+                <g>
+                  {vuela < 1 && [0.08, 0.16, 0.24].map((d, k) => { const [px, py] = q(Math.max(0, vuela - d)); return <circle key={k} cx={px} cy={py} r={6 - k * 1.5} fill={ROSA} opacity={0.5 - k * 0.12} />; })}
+                  <Corazon x={hx} y={hy} s={(1.2 + (0.62 - 1.2) * vuela) * (vuela >= 1 ? late : 1)} />
+                </g>
+              )}
+              {t >= m('importa') && <Letrero x={215} y={700} texto="Su negocio te importa" fondo={ROSA} id={ID} tam={24} op={e1(t, m('importa') + 0.2)} />}
+            </g>
+          );
+        })()}
       </Toma>
     </Lienzo>
   );

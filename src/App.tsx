@@ -45,6 +45,9 @@ import ClaseLean from './components/ClaseLean';
 import ClaseEP from './components/ClaseEP';
 import ClaseVC from './components/ClaseVC';
 import ClaseCP from './components/ClaseCP';
+import ClaseCO from './components/ClaseCO';
+import ClaseCE from './components/ClaseCE';
+import ClasePR from './components/ClasePR';
 import ClaseAD from './components/ClaseAD';
 import ClaseBR from './components/ClaseBR';
 import ClaseES from './components/ClaseES';
@@ -66,6 +69,9 @@ import { guiadoLean } from './data/guiadoLean';
 import { guiadoEP } from './data/guiadoEP';
 import { guiadoVC } from './data/guiadoVC';
 import { guiadoCP } from './data/guiadoCP';
+import { guiadoCE } from './data/guiadoCE';
+import { guiadoPR } from './data/guiadoPR';
+import { guiadoCO } from './data/guiadoCO';
 import { guiadoAD } from './data/guiadoAD';
 import { guiadoBR } from './data/guiadoBR';
 import { guiadoES } from './data/guiadoES';
@@ -830,7 +836,7 @@ export default function App() {
                 overflowY: esTest ? 'auto' : 'hidden',
                 overflowX: 'hidden',
                 overscrollBehavior: 'contain',
-                padding: activeClassId === 'compensacion-comercial' || activeClassId === 'kahneman' || activeClassId === 'influencia-persuasion' || activeClassId === 'negociacion' || activeClassId === 'proteccion-datos' || activeClassId === 'comunicacion-1' || activeClassId === 'comunicacion-2' || activeClassId === 'oceano-azul' || activeClassId === 'lean-startup' || activeClassId === 'enamorate-problema' || activeClassId === 'ventas-complejas' || activeClassId === 'crm-pymes' || activeClassId === 'adquisicion' || activeClassId === 'secretos-brunson' || activeClassId === 'esencialismo' || activeClassId === 'feedback-equipos' || activeClassId === 'arquitectura-equipos' || activeClassId === 'revops' || activeClassId === 'meddpicc' || activeClassId === 'spin-selling' ? '20px 14px 92px' : '20px 14px 24px',
+                padding: activeClassId === 'compensacion-comercial' || activeClassId === 'kahneman' || activeClassId === 'influencia-persuasion' || activeClassId === 'negociacion' || activeClassId === 'proteccion-datos' || activeClassId === 'comunicacion-1' || activeClassId === 'comunicacion-2' || activeClassId === 'oceano-azul' || activeClassId === 'lean-startup' || activeClassId === 'enamorate-problema' || activeClassId === 'ventas-complejas' || activeClassId === 'crm-pymes' || activeClassId === 'cold-email' || activeClassId === 'productividad' || activeClassId === 'crear-oferta' || activeClassId === 'adquisicion' || activeClassId === 'secretos-brunson' || activeClassId === 'esencialismo' || activeClassId === 'feedback-equipos' || activeClassId === 'arquitectura-equipos' || activeClassId === 'revops' || activeClassId === 'meddpicc' || activeClassId === 'spin-selling' ? '20px 14px 92px' : '20px 14px 24px',
                 boxSizing: 'border-box',
                 background: isDark ? '#000' : '#f0f2f5',
                 pointerEvents: 'auto'
@@ -1009,6 +1015,15 @@ export default function App() {
                 {currentSlideId.startsWith('cp-') && slidesOrder[currentSlideIndex].level !== 1 && (
                   <ClaseCP slideId={currentSlideId} isDark={isDark} />
                 )}
+                {currentSlideId.startsWith('co-') && slidesOrder[currentSlideIndex].level !== 1 && (
+                  <ClaseCO slideId={currentSlideId} isDark={isDark} />
+                )}
+                {currentSlideId.startsWith('ce-') && slidesOrder[currentSlideIndex].level !== 1 && (
+                  <ClaseCE slideId={currentSlideId} isDark={isDark} />
+                )}
+                {currentSlideId.startsWith('pr-') && slidesOrder[currentSlideIndex].level !== 1 && (
+                  <ClasePR slideId={currentSlideId} isDark={isDark} />
+                )}
                 {currentSlideId.startsWith('es-') && slidesOrder[currentSlideIndex].level !== 1 && (
                   <ClaseES slideId={currentSlideId} isDark={isDark} />
                 )}
@@ -1132,10 +1147,10 @@ export default function App() {
         </div>
 
         {/* Reproducción global de la clase con audio (flecha, resaltado y aparición de elementos) */}
-        {(activeClassId === 'compensacion-comercial' || activeClassId === 'kahneman' || activeClassId === 'influencia-persuasion' || activeClassId === 'negociacion' || activeClassId === 'proteccion-datos' || activeClassId === 'comunicacion-1' || activeClassId === 'comunicacion-2' || activeClassId === 'oceano-azul' || activeClassId === 'lean-startup' || activeClassId === 'enamorate-problema' || activeClassId === 'ventas-complejas' || activeClassId === 'crm-pymes' || activeClassId === 'adquisicion' || activeClassId === 'secretos-brunson' || activeClassId === 'esencialismo' || activeClassId === 'feedback-equipos' || activeClassId === 'arquitectura-equipos' || activeClassId === 'revops' || activeClassId === 'meddpicc' || activeClassId === 'spin-selling') && (
+        {(activeClassId === 'compensacion-comercial' || activeClassId === 'kahneman' || activeClassId === 'influencia-persuasion' || activeClassId === 'negociacion' || activeClassId === 'proteccion-datos' || activeClassId === 'comunicacion-1' || activeClassId === 'comunicacion-2' || activeClassId === 'oceano-azul' || activeClassId === 'lean-startup' || activeClassId === 'enamorate-problema' || activeClassId === 'ventas-complejas' || activeClassId === 'crm-pymes' || activeClassId === 'cold-email' || activeClassId === 'productividad' || activeClassId === 'crear-oferta' || activeClassId === 'adquisicion' || activeClassId === 'secretos-brunson' || activeClassId === 'esencialismo' || activeClassId === 'feedback-equipos' || activeClassId === 'arquitectura-equipos' || activeClassId === 'revops' || activeClassId === 'meddpicc' || activeClassId === 'spin-selling') && (
           <ClaseGuiada
             key={activeClassId}
-            datos={activeClassId === 'kahneman' ? guiadoKahneman : activeClassId === 'influencia-persuasion' ? guiadoInfluencia : activeClassId === 'negociacion' ? guiadoNegociacion : activeClassId === 'proteccion-datos' ? guiadoProteccion : activeClassId === 'comunicacion-1' ? guiadoComunicacion1 : activeClassId === 'comunicacion-2' ? guiadoComunicacion2 : activeClassId === 'oceano-azul' ? guiadoOceano : activeClassId === 'lean-startup' ? guiadoLean : activeClassId === 'enamorate-problema' ? guiadoEP : activeClassId === 'ventas-complejas' ? guiadoVC : activeClassId === 'crm-pymes' ? guiadoCP : activeClassId === 'adquisicion' ? guiadoAD : activeClassId === 'secretos-brunson' ? guiadoBR : activeClassId === 'esencialismo' ? guiadoES : activeClassId === 'feedback-equipos' ? guiadoFB : activeClassId === 'arquitectura-equipos' ? guiadoEquipos : activeClassId === 'revops' ? guiadoRevops : activeClassId === 'meddpicc' ? guiadoMeddpicc : activeClassId === 'spin-selling' ? guiadoSpin : guiadoCompensacion}
+            datos={activeClassId === 'kahneman' ? guiadoKahneman : activeClassId === 'influencia-persuasion' ? guiadoInfluencia : activeClassId === 'negociacion' ? guiadoNegociacion : activeClassId === 'proteccion-datos' ? guiadoProteccion : activeClassId === 'comunicacion-1' ? guiadoComunicacion1 : activeClassId === 'comunicacion-2' ? guiadoComunicacion2 : activeClassId === 'oceano-azul' ? guiadoOceano : activeClassId === 'lean-startup' ? guiadoLean : activeClassId === 'enamorate-problema' ? guiadoEP : activeClassId === 'ventas-complejas' ? guiadoVC : activeClassId === 'crm-pymes' ? guiadoCP : activeClassId === 'cold-email' ? guiadoCE : activeClassId === 'productividad' ? guiadoPR : activeClassId === 'crear-oferta' ? guiadoCO : activeClassId === 'adquisicion' ? guiadoAD : activeClassId === 'secretos-brunson' ? guiadoBR : activeClassId === 'esencialismo' ? guiadoES : activeClassId === 'feedback-equipos' ? guiadoFB : activeClassId === 'arquitectura-equipos' ? guiadoEquipos : activeClassId === 'revops' ? guiadoRevops : activeClassId === 'meddpicc' ? guiadoMeddpicc : activeClassId === 'spin-selling' ? guiadoSpin : guiadoCompensacion}
             slideActualId={currentSlideId}
             irA={(id) => { const i = slidesOrder.findIndex((s) => s.id === id); if (i >= 0) setCurrentSlideIndex(i); }}
             isDark={isDark}

@@ -1,0 +1,61 @@
+{
+  "clase": "productividad",
+  "url": "http://127.0.0.1:3000/formacion/",
+  "audio": "src/audios_clase/productividad.mp3",
+  "salida": "salida/videos/productividad/horizontal",
+  "fps": 30,
+  "ancho": 1920,
+  "alto": 1080,
+  "vista": 1440,
+  "segundosEncabezado": 3,
+  "segundosCola": 1,
+  "lecciones": [
+    {
+      "nombre": "01 Claridad y plan",
+      "primera": "Inicio",
+      "inicio": 0,
+      "fin": 174.99,
+      "portadaSeg": 87.5
+    },
+    {
+      "nombre": "02 Priorizar",
+      "primera": "Evalúa las consecuencias",
+      "inicio": 174.99,
+      "fin": 485.45,
+      "portadaSeg": 155.2,
+      "encabezado": "II. Priorizar"
+    },
+    {
+      "nombre": "03 Empezar con ventaja",
+      "primera": "Prepárate a fondo",
+      "inicio": 485.45,
+      "fin": 670.23,
+      "portadaSeg": 92.4,
+      "encabezado": "III. Empezar con ventaja"
+    },
+    {
+      "nombre": "04 Impulso",
+      "primera": "Ponte presión a ti mismo",
+      "inicio": 670.23,
+      "fin": 811.33,
+      "portadaSeg": 70.6,
+      "encabezado": "IV. Impulso"
+    },
+    {
+      "nombre": "05 Foco y ejecución",
+      "primera": "Centra tu atención",
+      "inicio": 811.33,
+      "fin": 1023.05,
+      "portadaSeg": 105.9,
+      "encabezado": "V. Foco y ejecución"
+    },
+    {
+      "nombre": "06 Tecnología y cierre",
+      "primera": "Maestro terrible",
+      "inicio": 1023.05,
+      "fin": 1171.48,
+      "portadaSeg": 74.2,
+      "encabezado": "VI. Tecnología"
+    }
+  ]
+}

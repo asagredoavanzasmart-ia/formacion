@@ -1,0 +1,102 @@
+{
+  "clase": "ventas-complejas",
+  "url": "http://127.0.0.1:3000/formacion/",
+  "audio": "src/audios_clase/ventas-complejas.mp3",
+  "salida": "salida/videos/ventas-complejas/horizontal",
+  "fps": 30,
+  "ancho": 1920,
+  "alto": 1080,
+  "vista": 1440,
+  "segundosEncabezado": 3,
+  "segundosCola": 1,
+  "lecciones": [
+    {
+      "carpeta": "Parte 1",
+      "nombre": "01 Introducción (a) - Inicio y evolución de la venta",
+      "primera": "Inicio",
+      "inicio": 0,
+      "fin": 287.5,
+      "portadaSeg": 269.6
+    },
+    {
+      "carpeta": "Parte 1",
+      "nombre": "02 Introducción (b) - Estrategia y pilares",
+      "primera": "Introducción",
+      "inicio": 287.5,
+      "fin": 540.01,
+      "portadaSeg": 238
+    },
+    {
+      "carpeta": "Parte 1",
+      "nombre": "03 Roles de influencia (a) - Roles, comprador económico y técnico",
+      "encabezado": "I. Roles de influencia",
+      "primera": "Roles de compra",
+      "inicio": 540.01,
+      "fin": 999.12,
+      "portadaSeg": 114
+    },
+    {
+      "carpeta": "Parte 1",
+      "nombre": "04 Roles de influencia (b) - Resultados y ganancias",
+      "encabezado": "I. Roles de influencia",
+      "primera": "Resultados y ganancias por perfil",
+      "inicio": 999.12,
+      "fin": 1262.87,
+      "portadaSeg": 69.7
+    },
+    {
+      "carpeta": "Parte 2",
+      "nombre": "01 ICP y oferta (a) - Perfil del cliente ideal",
+      "encabezado": "II. ICP + oferta",
+      "primera": "Aterrizaje y expansión",
+      "inicio": 1262.87,
+      "fin": 1515.7,
+      "portadaSeg": 174.7
+    },
+    {
+      "carpeta": "Parte 2",
+      "nombre": "02 ICP y oferta (b) - La oferta",
+      "encabezado": "II. ICP + oferta",
+      "primera": "La oferta irresistible",
+      "inicio": 1515.7,
+      "fin": 1661.62,
+      "portadaSeg": 56.8
+    },
+    {
+      "carpeta": "Parte 2",
+      "nombre": "03 Banderas rojas y problemas",
+      "encabezado": "III. Banderas rojas y problemas",
+      "primera": "Banderas rojas",
+      "inicio": 1661.62,
+      "fin": 1795.38,
+      "portadaSeg": 53.9
+    },
+    {
+      "carpeta": "Parte 2",
+      "nombre": "04 Modos de respuesta",
+      "encabezado": "IV. Modos de respuesta",
+      "primera": "Nivel de receptividad",
+      "inicio": 1795.38,
+      "fin": 1947.5,
+      "portadaSeg": 141.2
+    },
+    {
+      "carpeta": "Parte 2",
+      "nombre": "05 Proceso comercial (a) - Ciclo y flujos",
+      "encabezado": "V. Proceso comercial",
+      "primera": "Ciclo normal de ventas",
+      "inicio": 1947.5,
+      "fin": 2098.56,
+      "portadaSeg": 139
+    },
+    {
+      "carpeta": "Parte 2",
+      "nombre": "06 Proceso comercial (b) - CRM, proceso y lista",
+      "encabezado": "V. Proceso comercial",
+      "primera": "Pipeline CRM",
+      "inicio": 2098.56,
+      "fin": 2340.13,
+      "portadaSeg": 92
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export const PortadaVC: React.FC<PropsCE> = ({ isDark, marcas, pregunta, estatic
   const c = tono(isDark);
   const movil = useMovil();
   const rot: [number, string][] = [
-    [m('grupo'), 'Un grupo que decide'], [m('influyen'), 'El recorrido de la clase'], [m('viaje'), 'Un viaje con paradas'], [m('metodo'), 'Ganar por método'],
+    [m('grupo'), 'Un grupo que decide'], [m('influyen'), 'El recorrido de la clase'], [m('familiar'), 'Te va a parecer familiar'], [m('viaje'), 'Un viaje con paradas'], [m('estrategia'), 'Metodología y estrategia'],
   ];
   const GRUPO: [number, number, string][] = [[700, 470, AZUL_M], [820, 440, VIOLETA], [940, 470, AMBAR], [760, 640, VERDE], [900, 640, TEAL]];
   const PARADAS: [string, string, string][] = [['influyen', 'Roles', AZUL_M], ['empresas', 'ICP', VERDE], ['oferta', 'Oferta', NARANJA], ['peligro', 'Banderas', ROSA], ['cambio', 'Modos', VIOLETA], ['proceso', 'Proceso', TEAL]];
